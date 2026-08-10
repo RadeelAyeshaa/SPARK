@@ -1,0 +1,24 @@
+:root{
+
+--primary:#3B82F6;
+--primary-dark:#2563EB;
+
+--secondary:#8FD3FF;
+
+--background:#F8FCFF;
+
+--text:#2E3A59;
+
+--success:#7ED6B3;
+
+--warning:#FFD86B;
+
+--danger:#FF8E8E;
+
+--card:#FFFFFF;
+
+--shadow:0 15px 40px rgba(59,130,246,.08);
+
+--radius:30px;
+
+}

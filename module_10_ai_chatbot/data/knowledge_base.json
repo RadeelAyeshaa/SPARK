@@ -1,0 +1,442 @@
+[
+  {
+    "id": "kb_0001",
+    "category": "asd_signs",
+    "question": "What is Autism Spectrum Disorder (ASD)?",
+    "answer": "ASD is a developmental condition caused by differences in how the brain develops. It typically affects social communication and interaction, and often involves restricted or repetitive behaviors and interests. It can also affect how a person learns, moves, or pays attention. ASD looks different in every child, and having some of these traits doesn't automatically mean a child has ASD.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0002",
+    "category": "asd_signs",
+    "question": "What are early social communication signs of ASD parents should watch for?",
+    "answer": "Some signs include avoiding eye contact, not responding to their name by around 9 months, not showing facial expressions like happiness or surprise by 9 months, not playing simple back-and-forth games like pat-a-cake by 12 months, and using few or no gestures (like waving bye) by 12 months.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0003",
+    "category": "asd_signs",
+    "question": "At what age should a child start pointing to show interest in something?",
+    "answer": "Most children point to show you something interesting by about 18 months. Not doing this by that age is one of the signs doctors look for when screening for ASD.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0004",
+    "category": "asd_signs",
+    "question": "What are examples of repetitive behaviors linked to ASD?",
+    "answer": "Common examples include lining up toys and getting upset if the order changes, repeating the same words or phrases over and over (called echolalia), playing with toys the exact same way every time, becoming fixated on parts of objects like wheels, getting very upset by small changes in routine, hand-flapping, body rocking, or spinning.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0005",
+    "category": "asd_signs",
+    "question": "Does a child need to show all the signs of ASD to be diagnosed?",
+    "answer": "No. Children with ASD do not necessarily show every listed behavior. Some may show only a few, and traits can vary widely from child to child. A qualified professional evaluation is needed to determine an actual diagnosis.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0006",
+    "category": "asd_signs",
+    "question": "What other characteristics are commonly seen alongside ASD?",
+    "answer": "Many children with ASD also experience delayed language or motor skills, hyperactive or impulsive behavior, unusual eating or sleeping patterns, sensitivity to sounds, textures, or tastes, and sometimes anxiety or heightened emotional reactions.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0007",
+    "category": "asd_signs",
+    "question": "Does not responding to their name always mean a child has autism?",
+    "answer": "Not necessarily. It can also be related to hearing issues or simply individual variation in development. However, most babies respond to their name by around 9-12 months, so a consistent lack of response is worth mentioning to a pediatrician.",
+    "source": "CDC / general pediatric guidance",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0008",
+    "category": "milestones",
+    "question": "What are typical milestones for an 18-month-old?",
+    "answer": "By 18 months, most toddlers move away from a caregiver but check back for reassurance, point to show something interesting, try to say at least three words besides 'mama' or 'dada,' follow simple one-step directions without gestures, walk without support, and scribble with a crayon or marker.",
+    "source": "CDC Learn the Signs. Act Early.",
+    "source_url": "https://www.cdc.gov/act-early/milestones/18-months.html"
+  },
+  {
+    "id": "kb_0009",
+    "category": "milestones",
+    "question": "What social skills should an 18-month-old have?",
+    "answer": "Most 18-month-olds move away from you but look back to check you're nearby, help with dressing (like pushing an arm through a sleeve), and enjoy looking at a few pages of a book with you.",
+    "source": "CDC Learn the Signs. Act Early.",
+    "source_url": "https://www.cdc.gov/act-early/milestones/18-months.html"
+  },
+  {
+    "id": "kb_0010",
+    "category": "milestones",
+    "question": "What are typical milestones for a 2-year-old (24 months)?",
+    "answer": "By 2 years old, most toddlers can put two words together (like 'more milk'), point to at least two body parts, run, kick a ball, and notice when someone else is upset.",
+    "source": "CDC-based guidance",
+    "source_url": "https://www.cdc.gov/act-early/milestones/index.html"
+  },
+  {
+    "id": "kb_0011",
+    "category": "asd_signs",
+    "question": "What social sign should be present by 24 months that may indicate ASD if absent?",
+    "answer": "By 24 months, most children notice when someone nearby is hurt or upset, for example by looking concerned or trying to comfort them. Not noticing this by 2 years is one of the signs doctors screen for.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0012",
+    "category": "asd_signs",
+    "question": "What social play sign should appear by 3 years (36 months)?",
+    "answer": "By 36 months, most children notice other children nearby and join in their play. Not doing this by age 3 is one of the developmental signs healthcare providers watch for.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0013",
+    "category": "asd_signs",
+    "question": "What pretend-play sign should appear by 4 years (48 months)?",
+    "answer": "By 48 months, most children pretend to be someone else during play, like a superhero or a teacher. Not showing this kind of pretend play by age 4 is a developmental sign worth discussing with a doctor.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0014",
+    "category": "speech_delay",
+    "question": "What counts as a speech or language delay in toddlers?",
+    "answer": "A speech or language delay generally means a child's vocabulary, sentence use, or understanding of language lags noticeably behind what's typical for their age — for example, having very few words by 18-24 months, not combining two words by age 2, or having trouble following simple instructions.",
+    "source": "general pediatric guidance",
+    "source_url": "https://www.cdc.gov/act-early/milestones/index.html"
+  },
+  {
+    "id": "kb_0015",
+    "category": "speech_delay",
+    "question": "When should I be concerned about my 2-year-old's speech?",
+    "answer": "It's worth raising with your pediatrician if your 2-year-old isn't using any two-word phrases (like 'go car' or 'more juice'), isn't following simple one-step instructions, or isn't imitating words or actions that others do.",
+    "source": "pediatric guidance based on CDC milestones",
+    "source_url": "https://www.cdc.gov/act-early/milestones/index.html"
+  },
+  {
+    "id": "kb_0016",
+    "category": "speech_delay",
+    "question": "Does a speech delay always mean autism?",
+    "answer": "No. Many children have speech delays that are unrelated to autism — some simply take longer to develop language skills for other reasons. What can point more specifically toward ASD is when the delay is combined with reduced eye contact, limited gestures, or reduced interest in social interaction, rather than speech delay alone.",
+    "source": "general guidance",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0017",
+    "category": "cognitive_delay",
+    "question": "What is a cognitive developmental delay?",
+    "answer": "A cognitive delay refers to a child developing learning, reasoning, memory, or problem-solving skills more slowly than expected for their age — for example, difficulty with simple matching, sorting objects by color or shape, or engaging in age-appropriate play.",
+    "source": "general developmental guidance",
+    "source_url": "https://www.cdc.gov/act-early/milestones/index.html"
+  },
+  {
+    "id": "kb_0018",
+    "category": "early_intervention",
+    "question": "Why is early intervention important for developmental delays?",
+    "answer": "A child's brain develops rapidly in the first few years of life, making it more adaptable to support and therapy. Research suggests that starting support before age 2.5-3 tends to lead to stronger long-term improvements in social, verbal, and adaptive skills compared to starting later.",
+    "source": "general research summary",
+    "source_url": "https://www.cdc.gov/act-early/early-intervention/index.html"
+  },
+  {
+    "id": "kb_0019",
+    "category": "early_intervention",
+    "question": "What should I do if I'm concerned about my child's development?",
+    "answer": "Talk with your child's doctor as soon as possible — don't wait to see if things improve on their own. You can ask specifically for a developmental screening. Many countries and regions also have early intervention programs that don't require a formal diagnosis to begin support.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/act-early/early-intervention/index.html"
+  },
+  {
+    "id": "kb_0020",
+    "category": "early_intervention",
+    "question": "Is it bad to seek an evaluation if it turns out my child is developing typically?",
+    "answer": "No — seeking an evaluation is low-risk. If your concerns turn out not to be significant, nothing is lost by asking. Developmental screening is a normal part of pediatric care, and early intervention services in many places are free and parent-initiated.",
+    "source": "general guidance",
+    "source_url": "https://www.cdc.gov/act-early/early-intervention/index.html"
+  },
+  {
+    "id": "kb_0021",
+    "category": "asd_signs",
+    "question": "At what ages does the American Academy of Pediatrics recommend autism screening?",
+    "answer": "The American Academy of Pediatrics recommends general developmental screening at 9, 18, and 30 months, and specific autism screening at 18 and 24 months, or any time a parent or provider has a concern.",
+    "source": "CDC / AAP",
+    "source_url": "https://www.cdc.gov/act-early/milestones/index.html"
+  },
+  {
+    "id": "kb_0022",
+    "category": "asd_signs",
+    "question": "What does 'losing skills' mean and why does it matter?",
+    "answer": "This refers to a child who was previously able to do something — like say certain words, smile socially, or make eye contact — and then stops doing it. Losing previously gained skills at any age is considered an important sign to discuss with a doctor, regardless of other milestones being met.",
+    "source": "CDC-based guidance",
+    "source_url": "https://www.cdc.gov/act-early/milestones/index.html"
+  },
+  {
+    "id": "kb_0023",
+    "category": "asd_signs",
+    "question": "Are sensory sensitivities related to autism?",
+    "answer": "Yes, many children with ASD show unusual reactions to how things sound, feel, taste, smell, or look — for example being distressed by certain textures or sounds, or seeming unusually unaffected by things that would typically bother a child.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0024",
+    "category": "asd_signs",
+    "question": "What is echolalia?",
+    "answer": "Echolalia is when a child repeats words or phrases they've heard, over and over, sometimes out of context. It's one of the repetitive communication patterns sometimes seen in children with ASD.",
+    "source": "CDC",
+    "source_url": "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  },
+  {
+    "id": "kb_0025",
+    "category": "app_usage",
+    "question": "What is this tool and what does it do?",
+    "answer": "This is a free, web-based AI screening tool that helps parents and health workers check for early signs of developmental delays in children aged 12-72 months. It analyzes a short home video and a parent questionnaire together, then provides a risk category, an explanation of the key factors behind that result, and suggested home activities. It is a screening aid, not a diagnostic tool.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0026",
+    "category": "app_usage",
+    "question": "How do I use this screening tool step by step?",
+    "answer": "Using this tool is simple and takes about 10-15 minutes: 1) Watch a short guide showing what to do while filming your child. 2) Record a 3-5 minute video of your child following the prompts. 3) Upload the video to the system. 4) Complete a 20-question questionnaire about your child's typical behavior. 5) The AI will analyze everything and show you a results page with a risk category, explanation, referral recommendation, and suggested exercises.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0027",
+    "category": "app_usage",
+    "question": "How long should the video recording be for this screening tool?",
+    "answer": "Your video should be about 3 to 5 minutes long. Try to record in a well-lit room with your child's face visible for most of the clip. This gives the AI enough footage to analyze your child's behavior, speech, and movements properly.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0028",
+    "category": "app_usage",
+    "question": "What file formats and size are accepted for video upload?",
+    "answer": "You can upload MP4 or AVI video files up to 200MB in size. Make sure your video is clear and well-lit for the best analysis results.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0029",
+    "category": "app_usage",
+    "question": "What should I do while recording the video?",
+    "answer": "Follow the on-screen script, which will guide you to do things like call your child's name, present a toy, and ask simple questions. Try to keep the camera pointed at your child's face, in a well-lit room, with minimal background noise, for about 3 to 5 minutes.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0030",
+    "category": "app_usage",
+    "question": "Can I save my progress on the questionnaire and finish it later?",
+    "answer": "Yes! The questionnaire lets you save your progress if you need to take a break and come back to finish it later. Your responses will be saved automatically.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0031",
+    "category": "app_usage",
+    "question": "What does the tool analyze from my child's video?",
+    "answer": "The system analyzes multiple things from your child's video: eye contact and gaze direction, facial expressions, response time when your child's name is called, repetitive movements like hand-flapping or rocking, motor coordination, and speech patterns such as vocabulary size, sentence length, and speech fluency.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0032",
+    "category": "app_usage",
+    "question": "What are the possible outcome categories from the screening?",
+    "answer": "The system classifies results into one of four categories: Autism Spectrum Disorder (ASD) indicators, Speech Delay, Cognitive Delay, or Typical Development. It also gives you a severity score and a referral recommendation based on that classification.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0033",
+    "category": "app_usage",
+    "question": "What does the severity score mean in my results?",
+    "answer": "The severity score is a number from 0 to 100 based on how much the observed behaviors differ from what's typical for your child's age. It's grouped into Low (0-30), Moderate (31-70), or High (71-100). This score reflects the AI's confidence and the strength of the signals detected — not a clinical diagnosis.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0034",
+    "category": "app_usage",
+    "question": "What do the color codes in my results mean?",
+    "answer": "Green means typical development (no concerns), yellow means continue monitoring at home (watch for changes), orange means moderate concern (consider consulting a doctor), and red means high concern (recommended to consult a doctor). These colors make the results easy to understand at a glance.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0035",
+    "category": "app_usage",
+    "question": "How does the tool explain its results?",
+    "answer": "Along with the risk category, you'll see the top three factors that most influenced the result, each with a simple plain-language explanation. For example, it might note how much eye contact was observed compared to typical development. You'll also see a confidence score showing how certain the system is about its prediction.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0036",
+    "category": "app_usage",
+    "question": "What kind of exercises will I get after my results?",
+    "answer": "Based on your child's category and severity level, you'll get a short list of simple home activities. For example: social engagement games if signs point toward ASD, reading and naming exercises for speech delay, or matching and sorting activities for cognitive delay. Each exercise includes simple steps and a suggested daily time, usually 5-10 minutes.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0037",
+    "category": "app_usage",
+    "question": "Can I download my results as a report?",
+    "answer": "Yes! You can download a PDF report containing your results, the explanation of contributing factors, the referral recommendation, and your exercise plan. The report also includes the date of screening and a disclaimer that this is a screening tool, not a diagnosis.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0038",
+    "category": "app_usage",
+    "question": "Does this app provide a medical diagnosis?",
+    "answer": "No. This tool is designed for early screening purposes only. It cannot provide a medical diagnosis. If your results suggest a concern, we recommend consulting a pediatrician or developmental specialist for a full evaluation.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0039",
+    "category": "app_usage",
+    "question": "Is my child's video stored or shared with anyone?",
+    "answer": "No. The system is designed so raw videos, audio, and questionnaire responses are not permanently stored after processing. Only summary results (like scores and dates) may be saved if you choose to track progress over time. Your child's privacy is protected.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0040",
+    "category": "app_usage",
+    "question": "What age range is this tool designed for?",
+    "answer": "This tool is intended for children between 12 and 72 months old (1 to 6 years), since most standardized screening measures are designed and validated for this age range.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0041",
+    "category": "app_usage",
+    "question": "Is this tool free to use?",
+    "answer": "Yes! This tool is completely free to use and only requires a web browser on a computer, tablet, or smartphone. No payment or subscription is needed.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0042",
+    "category": "app_usage",
+    "question": "Who is this tool designed for?",
+    "answer": "It's designed for parents and caregivers, as well as community health workers, especially those in rural or low-income areas with limited access to pediatric developmental specialists. The tool is made to be simple and accessible for everyone.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0043",
+    "category": "app_usage",
+    "question": "What conditions can this tool screen for?",
+    "answer": "It screens for indicators related to Autism Spectrum Disorder (ASD), speech and language delay, and cognitive delay. It does not screen for physical disabilities, hearing or vision impairments, genetic disorders, or other medical conditions.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0044",
+    "category": "app_usage",
+    "question": "What if the video quality is poor — will that affect my results?",
+    "answer": "Yes, results depend on video quality. Low lighting, a poor camera angle, low resolution, or background noise can all affect how accurately the system can analyze your child's behavior and speech. Following the recording tips (good lighting, minimal noise, clear view of your child's face) helps improve accuracy.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0045",
+    "category": "app_usage",
+    "question": "Is this tool accurate for every child regardless of background?",
+    "answer": "The system was trained on publicly available datasets, which may not equally represent every ethnicity, culture, or region. Because of this, results may be less reliable for children from groups underrepresented in that training data. This is a known limitation the developers are working to address.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0046",
+    "category": "app_usage",
+    "question": "What should I do after getting a 'Refer' or high-risk result?",
+    "answer": "A 'Refer' or high-risk result means the tool recommends consulting your child's doctor or a developmental specialist for a proper evaluation. Remember: this app is a screening aid only, so a high-risk result is not a diagnosis, but it's a signal worth following up on with a qualified professional.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0047",
+    "category": "app_usage",
+    "question": "Can I track my child's progress over multiple screenings?",
+    "answer": "Yes! You can create a profile for your child and store up to five previous screening reports. When you complete a new screening, the system compares it with the last one and shows whether things have improved, stayed the same, or declined, along with a plain-language summary of what changed.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0048",
+    "category": "app_usage",
+    "question": "Do I need to create an account to use this tool?",
+    "answer": "No! You don't need to create an account or provide any personal information to use the screening tool. Your privacy is important to us, and the tool is designed to be accessible without any registration.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0049",
+    "category": "app_usage",
+    "question": "What devices can I use this tool on?",
+    "answer": "You can use this tool on any device with a web browser — computer, tablet, or smartphone. Just open the web application in your browser and you're ready to start.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0050",
+    "category": "app_usage",
+    "question": "What happens after I complete the screening?",
+    "answer": "After you complete the screening, you'll receive a comprehensive results page showing: the risk category (typical, monitor, or refer), a severity score, the top 3 contributing factors with explanations, a referral recommendation, personalized exercise suggestions, and the option to download a PDF report.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0051",
+    "category": "app_usage",
+    "question": "What can this chatbot help me with?",
+    "answer": "This chatbot can answer general questions about child development milestones, early signs of developmental delays like ASD, and how to use this screening tool. It cannot give medical advice specific to your child, and if it doesn't have a good answer, it will let you know rather than guessing.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0052",
+    "category": "app_usage",
+    "question": "How accurate is this screening tool?",
+    "answer": "The tool uses AI to detect potential developmental delay indicators. The system was trained on publicly available datasets and aims for over 80% precision when compared to standard clinical screening tools. However, it's not 100% accurate and should be used as a screening aid, not a replacement for professional evaluation.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0053",
+    "category": "app_usage",
+    "question": "How do I get started with this screening tool?",
+    "answer": "Getting started is easy! Just open the web app, watch the short guide video, then record a 3-5 minute video of your child following the prompts. Upload the video, complete the 20-question questionnaire, and the AI will analyze everything and show you results in minutes.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0054",
+    "category": "app_usage",
+    "question": "What if my child doesn't speak yet?",
+    "answer": "That's completely normal for younger children! The tool can still analyze non-verbal cues like eye contact, facial expressions, gestures, and responses to your voice. Speech analysis will focus on any vocalizations present, but lack of speech won't invalidate the screening.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0055",
+    "category": "app_usage",
+    "question": "How long does it take to get results?",
+    "answer": "After you upload the video and complete the questionnaire, the AI typically takes 1-2 minutes to analyze everything and generate your results. The processing time may vary depending on the video length and system load.",
+    "source": "internal",
+    "source_url": null
+  }
+]
