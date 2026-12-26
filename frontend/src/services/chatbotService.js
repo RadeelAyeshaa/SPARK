@@ -1,6 +1,6 @@
 const CHATBOT_API = "http://127.0.0.1:8000";
 
-export async function sendMessage(message) {
+export async function sendMessage(message, history = []) {
   const response = await fetch(`${CHATBOT_API}/chat`, {
     method: "POST",
     headers: {
@@ -8,6 +8,7 @@ export async function sendMessage(message) {
     },
     body: JSON.stringify({
       message,
+      history,
     }),
   });
 

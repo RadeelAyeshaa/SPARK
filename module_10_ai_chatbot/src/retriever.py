@@ -1,90 +1,82 @@
-# module_10_ai_chatbot/src/retriever.py
-
 """
 Retrieves the most relevant knowledge base entries for a user's question.
 """
 
-import os
 import json
+import logging
+import os
+
 import faiss
-import numpy as np
 from sentence_transformers import SentenceTransformer
 
-# Get the absolute path to the data directory
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-INDEX_PATH = os.path.join(DATA_DIR, "kb_index.faiss")
-METADATA_PATH = os.path.join(DATA_DIR, "kb_metadata.json")
+try:
+    from . import embed_index
+except ImportError:  # running this file directly
+    import embed_index
 
-MODEL_NAME = "all-MiniLM-L6-v2"
+logger = logging.getLogger(__name__)
 
-# Similarity threshold: since we're using normalized embeddings + inner product,
-# scores range roughly from -1 to 1 (cosine similarity). Higher = more similar.
-SIMILARITY_THRESHOLD = 0.45
-TOP_K = 3
+# Cosine similarity: higher = more similar. This only filters out clearly
+# unrelated questions; the LLM then decides whether the entries answer it.
+SIMILARITY_THRESHOLD = 0.30
+TOP_K = 6
 
 
 class KnowledgeBaseRetriever:
-    def __init__(self, index_path=INDEX_PATH, metadata_path=METADATA_PATH, model_name=MODEL_NAME):
-        if not os.path.exists(index_path) or not os.path.exists(metadata_path):
-            raise FileNotFoundError(
-                f"Index or metadata not found.\n"
-                f"Index path: {index_path}\n"
-                f"Metadata path: {metadata_path}\n"
-                "Run 'python src/embed_index.py' first."
-            )
-
-        self.index = faiss.read_index(index_path)
-        with open(metadata_path, "r", encoding="utf-8") as f:
-            self.kb_entries = json.load(f)
-
+    def __init__(self, model_name=embed_index.MODEL_NAME):
+        self.kb_entries = embed_index.load_knowledge_base()
         self.model = SentenceTransformer(model_name)
-        print(f"✅ Retriever loaded with {len(self.kb_entries)} entries")
+
+        saved = self._load_saved_index()
+        if saved is None:
+            logger.warning(
+                "Saved index is missing or out of date; rebuilding it in memory. "
+                "Run 'python src/embed_index.py' and commit the result."
+            )
+            saved = embed_index.build_index(self.kb_entries, self.model)
+        self.index, self.rows = saved
+        logger.info("Retriever ready with %d entries", len(self.kb_entries))
+
+    def _load_saved_index(self):
+        """Returns (index, rows), or None if they don't match the knowledge base."""
+        try:
+            with open(embed_index.METADATA_PATH, "r", encoding="utf-8") as f:
+                metadata = json.load(f)
+            if metadata["fingerprint"] != embed_index.kb_fingerprint(self.kb_entries):
+                return None
+            index = faiss.read_index(embed_index.INDEX_PATH)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError):
+            return None
+        return (index, metadata["rows"]) if index.ntotal == len(metadata["rows"]) else None
 
     def retrieve(self, query, top_k=TOP_K, threshold=SIMILARITY_THRESHOLD):
         """
-        Returns a list of matching KB entries (with similarity scores),
+        Returns the best matching KB entries with their scores, best first,
         or an empty list if nothing clears the threshold.
         """
-        query_embedding = self.model.encode([query], convert_to_numpy=True)
+        query_embedding = self.model.encode(
+            [query], convert_to_numpy=True, show_progress_bar=False
+        )
         faiss.normalize_L2(query_embedding)
+        scores, indices = self.index.search(query_embedding, self.index.ntotal)
 
-        scores, indices = self.index.search(query_embedding, top_k)
-
-        results = []
-        for score, idx in zip(scores[0], indices[0]):
-            if idx == -1:
+        # Several vectors belong to one entry; results are sorted, so the first
+        # time an entry appears is its best score.
+        results, seen = [], set()
+        for score, vector in zip(scores[0], indices[0]):
+            if score < threshold or len(results) == top_k:
+                break
+            position = self.rows[vector]
+            if position in seen:
                 continue
-            if score >= threshold:
-                entry = self.kb_entries[idx]
-                results.append({
-                    "score": float(score),
-                    "question": entry["question"],
-                    "answer": entry["answer"],
-                    "source": entry.get("source"),
-                    "source_url": entry.get("source_url"),
-                    "id": entry.get("id"),
-                })
-
+            seen.add(position)
+            results.append({**self.kb_entries[position], "score": float(score)})
         return results
 
 
 if __name__ == "__main__":
-    # Quick manual test
     retriever = KnowledgeBaseRetriever()
-
-    test_queries = [
-        "What is this tool for?",
-        "How old should my child be to use this?",
-        "What's the weather today?",
-        "What are signs of autism?",
-    ]
-
-    for q in test_queries:
+    for q in ["What is this tool for?", "my child lines up toys", "What's the weather today?"]:
         print(f"\nQuery: {q}")
-        results = retriever.retrieve(q)
-        if not results:
-            print("  -> No good match found (would trigger 'I don't know').")
-        else:
-            for r in results:
-                print(f"  -> [{r['score']:.3f}] {r['question']}")
+        for r in retriever.retrieve(q) or [{"score": 0, "question": "(no match)"}]:
+            print(f"  [{r['score']:.3f}] {r['question']}")

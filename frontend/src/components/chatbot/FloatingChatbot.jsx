@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 import { sendMessage } from "../../services/chatbotService";
 
@@ -16,6 +16,13 @@ function FloatingChatbot() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Keep the newest message in view
+  const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ block: "end" });
+  }, [messages, loading, isOpen]);
+
   const handleSend = async () => {
     const trimmedMessage = input.trim();
 
@@ -32,19 +39,30 @@ function FloatingChatbot() {
     setLoading(true);
 
     try {
-      const result = await sendMessage(trimmedMessage);
+      // Send the recent conversation so follow-ups like "yes" make sense
+      const history = messages
+        .filter((message) => !message.isError)
+        .slice(-6)
+        .map((message) => ({
+          role: message.sender === "user" ? "user" : "assistant",
+          content: message.text,
+        }));
+
+      const result = await sendMessage(trimmedMessage, history);
 
       const botMessage = {
         id: Date.now() + 1,
         sender: "bot",
         text: result.response,
+        sources: result.sources,
       };
 
       setMessages((prev) => [...prev, botMessage]);
-    } catch (error) {
+    } catch {
       const errorMessage = {
         id: Date.now() + 1,
         sender: "bot",
+        isError: true,
         text: "I'm having a little trouble connecting right now. Please try again in a moment.",
       };
 
@@ -121,13 +139,32 @@ function FloatingChatbot() {
                 >
 
                   <div
-                    className={`max-w-[82%] rounded-[20px] px-4 py-3 text-sm leading-6 ${
+                    className={`max-w-[82%] whitespace-pre-line break-words rounded-[20px] px-4 py-3 text-sm leading-6 ${
                       message.sender === "user"
                         ? "rounded-br-md bg-[#4E8DE3] text-white"
                         : "rounded-bl-md border border-[#E8EEF5] bg-white text-[#4A5D78] shadow-sm"
                     }`}
                   >
                     {message.text}
+
+                    {message.sources?.length > 0 && (
+                      <div className="mt-2 border-t border-[#EDF1F6] pt-2 text-[11px] leading-4 text-[#8190A7]">
+                        Source:{" "}
+                        {message.sources.map((source, index) => (
+                          <span key={source.url}>
+                            {index > 0 && ", "}
+                            <a
+                              href={source.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[#397CCF] underline"
+                            >
+                              {source.name}
+                            </a>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                 </div>
@@ -157,6 +194,8 @@ function FloatingChatbot() {
 
               )}
 
+              <div ref={messagesEndRef} />
+
             </div>
 
           </div>
@@ -173,6 +212,7 @@ function FloatingChatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask SPARK something..."
+                maxLength={1000}
                 disabled={loading}
                 className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm text-[#344C72] outline-none placeholder:text-[#A0ACBC]"
               />
