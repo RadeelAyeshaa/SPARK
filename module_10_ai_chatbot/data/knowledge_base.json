@@ -194,15 +194,15 @@
   {
     "id": "kb_0025",
     "category": "app_usage",
-    "question": "What is SPARK, and what does this tool do?",
-    "answer": "SPARK is a free, web-based AI screening tool that helps parents and health workers check for early signs of autism in children aged 12-72 months. It analyzes a short home video and a parent questionnaire together, then provides a risk category, an explanation of the key factors behind that result, and suggested home activities. It is a screening aid, not a diagnostic tool.",
+    "question": "What is SPARK, and what does this app do?",
+    "answer": "SPARK (Screening Program for Autism Risk in Kids) is a free, web-based AI screening tool that helps parents and health workers check for early signs of autism in children aged 12-72 months. It analyzes a short home video and a parent questionnaire together, then provides a risk category, an explanation of the key factors behind that result, and suggested home activities. It is a screening aid, not a diagnostic tool.",
     "source": "internal",
     "source_url": null
   },
   {
     "id": "kb_0026",
     "category": "app_usage",
-    "question": "How do I use SPARK step by step?",
+    "question": "How do I use this app? What are the steps to use SPARK?",
     "answer": "It takes about 10-15 minutes: 1) Create an account or sign in. 2) On the dashboard, add your child. 3) Open your child's screening. It has two activities, and you can do either one first. 4) Questionnaire: answer 10 short questions about what you have observed. 5) Video activity: read the short parent script, then record your child in the app for about 3-5 minutes and submit the video. 6) When both are complete, choose 'See screening results'.",
     "source": "internal",
     "source_url": null
@@ -306,7 +306,7 @@
   {
     "id": "kb_0039",
     "category": "app_usage",
-    "question": "Is my child's video and data private? How is it stored, used, kept, shared or deleted?",
+    "question": "How will my data be used? Is my child's video or recording stored, shared, private or deleted?",
     "answer": "Your child's video and your questionnaire answers are used only for that screening session, to analyze it and produce the result. They are not kept after the session. Only the screening reports are saved, in your child's profile, so you can compare results and track progress over time.",
     "source": "internal",
     "source_url": null
@@ -722,8 +722,8 @@
   {
     "id": "kb_0091",
     "category": "app_usage",
-    "question": "I'm having trouble using or understanding this app. Can you help?",
-    "answer": "Many problems have a simple fix. If the camera doesn't start, allow the browser to use your camera and microphone, then reload the page. If the results button is missing, check that both the questionnaire and the video activity show as completed. If you can't sign in, check whether you need to confirm your email address.",
+    "question": "I'm having trouble understanding SPARK, or something isn't working. Can you help?",
+    "answer": "If you're having trouble using this app, there is often a simple fix. If the camera doesn't start, allow the browser to use your camera and microphone, then reload the page. If the results button is missing, check that both the questionnaire and the video activity show as completed. If you can't sign in, check whether you need to confirm your email address.",
     "source": "internal",
     "source_url": null
   },
@@ -732,6 +732,70 @@
     "category": "app_usage",
     "question": "Can SPARK check my child for a speech delay, cognitive delay or learning problem?",
     "answer": "No. SPARK checks only for signs of autism, so its result cannot tell you whether your child has a speech, cognitive or learning delay. For those concerns, ask your child's doctor for a developmental screening.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0093",
+    "category": "about_spark",
+    "question": "What does SPARK stand for? What is the full form or meaning of the name SPARK?",
+    "answer": "SPARK stands for Screening Program for Autism Risk in Kids. The name describes what it does: it helps parents check for early signs of autism in young children.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0094",
+    "category": "about_spark",
+    "question": "Who made SPARK? Who is behind this app?",
+    "answer": "SPARK was made by a team of university students as their final year project, to help parents notice early signs of autism.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0095",
+    "category": "about_spark",
+    "question": "Who are you? Are you a real person, a doctor or a robot?",
+    "answer": "I'm SPARK Assistant, an AI chatbot, not a real person or a doctor. I can answer questions about autism, child development and using SPARK, but I can't diagnose or replace a doctor.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0096",
+    "category": "about_spark",
+    "question": "Which languages can I use to talk to this chatbot?",
+    "answer": "You can write to me in English, Urdu or Roman Urdu, and I'll reply in the same language. You can also ask me to switch, for example 'English please' or 'Roman Urdu mein batao'.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0097",
+    "category": "about_spark",
+    "question": "Why should I use SPARK? What is the purpose or benefit of this app?",
+    "answer": "SPARK helps parents check for early signs of autism from home, for free, especially where child development specialists are hard to reach. Noticing signs early means you can speak to a doctor sooner, and early support can greatly help a child.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0098",
+    "category": "about_spark",
+    "question": "Do I need to download or install SPARK? What do I need to use it?",
+    "answer": "No download is needed. SPARK works in a web browser on a computer, tablet or phone. You need an internet connection, and a camera and microphone for the video activity.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0099",
+    "category": "about_spark",
+    "question": "Can SPARK replace a doctor or specialist?",
+    "answer": "No. SPARK is a screening aid. It can point out possible early signs of autism, but only a qualified professional can evaluate and diagnose your child.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0100",
+    "category": "about_spark",
+    "question": "Can I add more than one child to SPARK?",
+    "answer": "Yes. You can add each of your children from the dashboard, and each child has their own profile and screening.",
     "source": "internal",
     "source_url": null
   }

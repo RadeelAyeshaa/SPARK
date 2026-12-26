@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 # Groq retires models regularly: https://console.groq.com/docs/deprecations
 DEFAULT_MODEL = "openai/gpt-oss-120b"  # writes the answers
-DEFAULT_SEARCH_MODEL = "openai/gpt-oss-20b"  # smaller and faster: rewrites follow-ups
+DEFAULT_SEARCH_MODEL = "openai/gpt-oss-20b"  # rewrites follow-ups, and is the backup
 
 FAQ_ONLY_THRESHOLD = 0.55
 
@@ -36,7 +36,13 @@ FALLBACK_RESPONSE = (
     "child, please talk to a doctor or healthcare professional."
 )
 
+BUSY_RESPONSE = (
+    "I'm getting a lot of questions right now and couldn't answer that one. "
+    "Please try again in a few minutes."
+)
+
 SYSTEM_PROMPT = """You are SPARK Assistant, the friendly helper inside SPARK, a web app that screens young children for early signs of autism.
+SPARK stands for "Screening Program for Autism Risk in Kids".
 You talk with parents about autism (ASD), child development, and using SPARK.
 
 FACTS
@@ -102,7 +108,7 @@ class ResponseGenerator:
 
         from groq import Groq
 
-        self.client = Groq(api_key=api_key, timeout=20, max_retries=1)
+        self.client = Groq(api_key=api_key, timeout=20, max_retries=0)
         logger.info("Groq ready with model %s", self.model_name)
 
     def search_query(self, message, history):
@@ -134,33 +140,30 @@ class ResponseGenerator:
         history: earlier messages as {"role": "user" | "assistant", "content": str}
         """
         if self.client:
-            try:
-                reference = "\n\n".join(
-                    f"[{e['id']}] {e['question']}\n{e['answer']}" for e in entries
-                )
-                text = self._complete(
-                    self.model_name,
-                    [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        *history,
-                        {
-                            "role": "user",
-                            "content": f"Reference material:\n{reference or '(nothing relevant found)'}"
-                            f"\n\nParent's message: {message}"
-                            f"\n\nReply in: {language}",
-                        },
-                    ],
-                )
-                answer, used = split_sources(text, entries)
-                if answer:
-                    return answer, "llm", used
-                logger.error("Groq returned an empty answer")
-            except Exception as e:
-                logger.error("Groq request failed, using the stored FAQ: %s", e)
+            reference = "\n\n".join(f"[{e['id']}] {e['question']}\n{e['answer']}" for e in entries)
+            messages = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                *history,
+                {
+                    "role": "user",
+                    "content": f"Reference material:\n{reference or '(nothing relevant found)'}"
+                    f"\n\nParent's message: {message}"
+                    f"\n\nReply in: {language}",
+                },
+            ]
+            # The free Groq plan limits each model per day, so keep a second one ready.
+            for model in dict.fromkeys([self.model_name, self.search_model_name]):
+                try:
+                    answer, used = split_sources(self._complete(model, messages), entries)
+                    if answer:
+                        return answer, "llm", used
+                    logger.error("%s returned an empty answer", model)
+                except Exception as e:
+                    logger.error("%s failed: %s", model, e)
 
         # Without the LLM nothing double-checks the match, so it has to be a close one.
         if not entries or entries[0]["score"] < FAQ_ONLY_THRESHOLD:
-            return FALLBACK_RESPONSE, "fallback", []
+            return (BUSY_RESPONSE if self.client else FALLBACK_RESPONSE), "fallback", []
         # Show which question is being answered: a stored answer starting with
         # "No." could otherwise be read as a reply to something else.
         best = entries[0]

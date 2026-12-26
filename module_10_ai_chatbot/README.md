@@ -17,6 +17,10 @@ python -m uvicorn main:app --port 8000
 4. Open http://127.0.0.1:8000/health. `"mode": "rag"` means the LLM is on; `faq_only` means the key wasn't found.
 5. Try questions at http://127.0.0.1:8000/docs (`POST /chat`), or in the website's chat bubble after signing in.
 
+## Groq limits
+
+The free Groq plan allows a limited number of requests per model per day, and each chat message uses one or two. When the main model is used up, a smaller backup model answers. If both are, the bot shows stored answers or asks the parent to try again. Check your usage at https://console.groq.com/settings/limits, and avoid heavy testing on the day of a demo.
+
 ## Change the answers
 
 Edit `data/knowledge_base.json`, then rebuild the index and commit the whole `data` folder:

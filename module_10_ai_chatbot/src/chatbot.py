@@ -45,6 +45,11 @@ MAX_ENTRIES = 7
 # Below this score the first search probably missed (typos, Urdu), so try rewording it.
 WEAK_MATCH = 0.45
 
+# In a conversation, a message needs its context unless it matches this well on its own
+# and has no word pointing back to something said earlier.
+CLEAR_MATCH = 0.6
+CONTEXT_WORDS = set("he she it they him her them his hers its their that those".split())
+
 # Messages made up ONLY of these words are small talk, not questions.
 GREETING_WORDS = set(
     "hi hello hey hii heyy salam salaam assalam assalamualaikum aoa o alaikum "
@@ -129,7 +134,11 @@ class Chatbot:
     def _search(self, message, history):
         """Searches for the message and, when it depends on context, a reworded version."""
         entries = self.retriever.retrieve(message)
-        if history or not entries or entries[0]["score"] < WEAK_MATCH:
+        score = entries[0]["score"] if entries else 0
+        needs_context = history and (
+            score < CLEAR_MATCH or CONTEXT_WORDS & set(re.findall(r"[a-z]+", message.lower()))
+        )
+        if needs_context or score < WEAK_MATCH:
             query = self.generator.search_query(message, history)
             if query != message:
                 best = {}
