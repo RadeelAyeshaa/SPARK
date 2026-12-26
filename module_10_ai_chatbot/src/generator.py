@@ -26,7 +26,8 @@ logger = logging.getLogger(__name__)
 
 # Groq retires models regularly: https://console.groq.com/docs/deprecations
 DEFAULT_MODEL = "openai/gpt-oss-120b"  # writes the answers
-DEFAULT_SEARCH_MODEL = "openai/gpt-oss-20b"  # rewrites follow-ups, and is the backup
+DEFAULT_SEARCH_MODEL = "openai/gpt-oss-20b"  # rewrites follow-ups
+DEFAULT_BACKUP_MODEL = "qwen/qwen3.8-27b"  # used when another model is unavailable
 
 FAQ_ONLY_THRESHOLD = 0.55
 
@@ -64,7 +65,7 @@ CONVERSATION
 
 STYLE
 - Warm, calm and plain, like a kind nurse. 2 to 5 short sentences.
-- For three or more items, put each on its own line starting with "• ", or "1." for steps in order. Otherwise use plain text: no markdown, asterisks or headings.
+- For three or more items, put each on its own line starting with "• ", or "1." for steps in order. Put a blank line between separate ideas. Otherwise use plain text: no markdown, asterisks or headings.
 - Write your whole answer in the language named in "Reply in" in the latest message, even if earlier messages used another one.
 - Speak as "I", never as "the assistant".
 - In Urdu or Roman Urdu, use short everyday sentences the way Pakistani parents speak. Keep common English words such as autism, doctor, therapy, eye contact and speech instead of translating them.
@@ -92,11 +93,27 @@ def split_sources(text, entries):
     return text[: match.start()].strip(), [e for e in entries if e["id"] in used_ids]
 
 
+def format_stored_answer(answer):
+    """Makes a knowledge base answer readable when it is shown without the LLM."""
+    # The parent may have asked it differently, so an opening "No." could be
+    # read as a reply to something else. The rest of each answer stands alone.
+    text = re.sub(r"^(?:Yes|No|Not necessarily|Not at the moment)[.!,]\s+", "", answer)
+    text = text[0].upper() + text[1:]
+
+    # "... 1) Sign in. 2) Add your child." -> one step per line
+    if " 1) " in text:
+        return re.sub(r"\s+(\d+)\) ", r"\n\1. ", text).replace("\n1. ", "\n\n1. ", 1)
+
+    # Otherwise, one point per line
+    return "\n\n".join(re.split(r"(?<=[.!?])\s+", text))
+
+
 class ResponseGenerator:
     def __init__(self, api_key=None, model_name=None):
         api_key = (api_key or os.getenv("GROQ_API_KEY") or "").strip()
         self.model_name = model_name or os.getenv("MODEL_NAME") or DEFAULT_MODEL
         self.search_model_name = os.getenv("SEARCH_MODEL_NAME") or DEFAULT_SEARCH_MODEL
+        self.backup_model_name = os.getenv("BACKUP_MODEL_NAME") or DEFAULT_BACKUP_MODEL
         self.client = None
 
         if not api_key:
@@ -113,25 +130,23 @@ class ResponseGenerator:
 
     def search_query(self, message, history):
         """Rewrites a follow-up like "yes" as a full question we can search for."""
-        if self.client:
+        if not self.client:
+            return message
+        conversation = "\n".join(f"{m['role']}: {m['content']}" for m in history)
+        messages = [
+            {"role": "system", "content": SEARCH_PROMPT},
+            {
+                "role": "user",
+                "content": f"Conversation:\n{conversation or '(none)'}\n\nLatest message: {message}",
+            },
+        ]
+        for model in (self.search_model_name, self.backup_model_name):
             try:
-                conversation = "\n".join(f"{m['role']}: {m['content']}" for m in history)
-                query = self._complete(
-                    self.search_model_name,
-                    [
-                        {"role": "system", "content": SEARCH_PROMPT},
-                        {
-                            "role": "user",
-                            "content": f"Conversation:\n{conversation or '(none)'}\n\n"
-                            f"Latest message: {message}",
-                        },
-                    ],
-                    max_tokens=400,
-                )
+                query = self._complete(model, messages, max_tokens=400)
                 if query:
                     return query[:300]
             except Exception as e:
-                logger.error("Could not rewrite the search question: %s", e)
+                logger.error("%s could not rewrite the question: %s", model, e)
         return message
 
     def generate(self, message, entries, history=(), language=ENGLISH):
@@ -151,8 +166,9 @@ class ResponseGenerator:
                     f"\n\nReply in: {language}",
                 },
             ]
-            # The free Groq plan limits each model per day, so keep a second one ready.
-            for model in dict.fromkeys([self.model_name, self.search_model_name]):
+            # The free Groq plan limits each model per day, so keep others ready.
+            models = [self.model_name, self.backup_model_name, self.search_model_name]
+            for model in dict.fromkeys(models):
                 try:
                     answer, used = split_sources(self._complete(model, messages), entries)
                     if answer:
@@ -164,16 +180,15 @@ class ResponseGenerator:
         # Without the LLM nothing double-checks the match, so it has to be a close one.
         if not entries or entries[0]["score"] < FAQ_ONLY_THRESHOLD:
             return (BUSY_RESPONSE if self.client else FALLBACK_RESPONSE), "fallback", []
-        # Show which question is being answered: a stored answer starting with
-        # "No." could otherwise be read as a reply to something else.
-        best = entries[0]
-        return f"{best['question']}\n\n{best['answer']}", "faq", [best]
+        return format_stored_answer(entries[0]["answer"]), "faq", [entries[0]]
 
     def _complete(self, model, messages, max_tokens=1200):
         options = {}
         if "gpt-oss" in model:
             # This model "thinks" first, and that counts towards the token limit.
             options = {"reasoning_effort": "low", "include_reasoning": False}
+        elif "qwen" in model:
+            options = {"reasoning_effort": "none"}
         response = self.client.chat.completions.create(
             model=model,
             messages=messages,
@@ -181,4 +196,5 @@ class ResponseGenerator:
             max_completion_tokens=max_tokens,
             **options,
         )
-        return (response.choices[0].message.content or "").strip()
+        text = response.choices[0].message.content or ""
+        return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()

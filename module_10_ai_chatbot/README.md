@@ -19,7 +19,7 @@ python -m uvicorn main:app --port 8000
 
 ## Groq limits
 
-The free Groq plan allows a limited number of requests per model per day, and each chat message uses one or two. When the main model is used up, a smaller backup model answers. If both are, the bot shows stored answers or asks the parent to try again. Check your usage at https://console.groq.com/settings/limits, and avoid heavy testing on the day of a demo.
+The free Groq plan allows a limited number of requests per model per day, and each chat message uses one or two. When the main model is used up, two backup models take over. If all three are, the bot shows stored answers or asks the parent to try again. Check your usage at https://console.groq.com/settings/limits, and avoid heavy testing on the day of a demo.
 
 ## Change the answers
 
