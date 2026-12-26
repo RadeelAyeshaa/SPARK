@@ -1,254 +1,297 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ClipboardList,
-  Video,
-} from "lucide-react";
-import { getScreeningSession } from "../../services/screeningSessionService";
+import { ArrowLeft, ArrowRight, Check, ClipboardList } from "lucide-react";
+import { getScreeningQuestions } from "../../services/questionService";
 
-function Screening() {
+function Questionnaire() {
   const navigate = useNavigate();
   const { childId } = useParams();
 
-  // Temporary value.
-  // We will connect this to the child's Supabase record later.
-  const childName = "Aiden";
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const [questionnaireCompleted, setQuestionnaireCompleted] = useState(false);
-  const [videoCompleted, setVideoCompleted] = useState(false);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
-
-    async function loadStatus() {
+    async function loadQuestions() {
       try {
-        const session = await getScreeningSession(childId);
-
-        if (cancelled) return;
-
-        setQuestionnaireCompleted(Boolean(session?.questionnaire_completed_at));
-        setVideoCompleted(Boolean(session?.video_completed_at));
+        const data = await getScreeningQuestions();
+        setQuestions(data || []);
       } catch (err) {
+        setError("Unable to load screening questions.");
         console.error(err);
+      } finally {
+        setLoading(false);
       }
     }
 
-    loadStatus();
+    loadQuestions();
+  }, []);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [childId]);
+  const question = questions[currentQuestion];
 
-  const completedCount =
-    Number(questionnaireCompleted) + Number(videoCompleted);
+  const selectedAnswer = question
+    ? answers[question.question_id]
+    : null;
 
-  const startQuestionnaire = () => {
-    navigate(`/screening/${childId}/questionnaire`);
+  const progress =
+    questions.length > 0
+      ? ((currentQuestion + 1) / questions.length) * 100
+      : 0;
+
+  const selectAnswer = (answer) => {
+    if (!question) return;
+
+    setAnswers((previous) => ({
+      ...previous,
+      [question.question_id]: answer,
+    }));
   };
 
-  const startVideo = () => {
-    navigate(`/screening/${childId}/video-intro`);
+  const goBack = () => {
+    if (currentQuestion === 0) {
+      navigate(`/screening/${childId}`);
+      return;
+    }
+
+    setCurrentQuestion((previous) => previous - 1);
   };
+
+  const goNext = () => {
+    if (selectedAnswer === undefined || selectedAnswer === null) return;
+
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion((previous) => previous + 1);
+      return;
+    }
+
+    setSaved(true);
+  };
+
+  const startOver = () => {
+    setAnswers({});
+    setCurrentQuestion(0);
+    setSaved(false);
+  };
+
+  if (loading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#FFFDF7]">
+        <p className="font-semibold text-[#8190A7]">
+          Loading questions...
+        </p>
+      </main>
+    );
+  }
+
+  if (error || questions.length === 0) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#FFFDF7] px-6">
+        <div className="w-full max-w-md rounded-[32px] border border-[#E8EEF5] bg-white p-8 text-center shadow-[0_20px_60px_rgba(55,80,120,0.07)]">
+          <p className="text-sm font-bold text-red-500">
+            {error || "No screening questions available at this time."}
+          </p>
+
+          <button
+            onClick={() => navigate(`/screening/${childId}`)}
+            className="mt-6 rounded-full bg-[#4E8DE3] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#397CCF]"
+          >
+            Back to screening
+          </button>
+        </div>
+      </main>
+    );
+  }
+
+  if (saved) {
+    return (
+      <main className="min-h-screen bg-[#FFFDF7]">
+        <header className="border-b border-[#EEF1F5] bg-white/90">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-10">
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="font-[Quicksand] text-xl font-bold text-[#243B67]"
+            >
+              SPARK
+            </button>
+
+            <span className="text-sm font-semibold text-[#8190A7]">
+              Questionnaire
+            </span>
+          </div>
+        </header>
+
+        <section className="mx-auto flex min-h-[75vh] max-w-2xl items-center justify-center px-6 py-12">
+          <div className="w-full rounded-[32px] border border-[#E8EEF5] bg-white p-8 text-center shadow-[0_20px_60px_rgba(55,80,120,0.07)] md:p-12">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF7EF]">
+              <Check size={30} className="text-[#62A878]" />
+            </div>
+
+            <p className="mt-7 text-sm font-bold uppercase tracking-[0.12em] text-[#79A4E8]">
+              Activity complete
+            </p>
+
+            <h1 className="mt-3 font-[Quicksand] text-3xl font-bold text-[#243B67]">
+              Thank you for sharing.
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#71809A]">
+              You have completed the questionnaire. You can now continue
+              with the guided video activity.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button
+                onClick={() => navigate(`/screening/${childId}`)}
+                className="flex flex-1 items-center justify-center rounded-full border border-[#DCE4EF] px-6 py-3 font-bold text-[#568FE0] transition hover:bg-[#F7FAFD]"
+              >
+                Back to screening
+              </button>
+
+              <button
+                onClick={() => navigate(`/screening/${childId}/video-intro`)}
+                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#4E8DE3] px-6 py-3 font-bold text-white transition hover:bg-[#397CCF]"
+              >
+                Continue to video
+                <ArrowRight size={17} />
+              </button>
+            </div>
+
+            <button
+              onClick={startOver}
+              className="mt-6 text-xs font-bold text-[#8A98AC] hover:text-[#568FE0]"
+            >
+              Start questionnaire again
+            </button>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  const options = question.options || [];
 
   return (
     <main className="min-h-screen bg-[#FFFDF7]">
-
-      {/* ================= HEADER ================= */}
-
       <header className="border-b border-[#EEF1F5] bg-white/90 backdrop-blur">
-
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-10">
+          <button
+            onClick={() => navigate(`/screening/${childId}`)}
+            className="font-[Quicksand] text-xl font-bold text-[#243B67]"
+          >
+            SPARK
+          </button>
 
-        
-
-          <div className="text-sm font-semibold text-[#8190A7]">
-            Screening
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#8190A7]">
+            <ClipboardList size={16} />
+            Questionnaire
           </div>
-
         </div>
-
       </header>
 
-
-      {/* ================= MAIN ================= */}
-
       <section className="mx-auto max-w-3xl px-6 py-10 lg:py-14">
-
-        {/* BACK */}
-
         <button
-          onClick={() => navigate("/dashboard")}
+          onClick={goBack}
           className="mb-8 flex items-center gap-2 text-sm font-bold text-[#568FE0] transition hover:text-[#3D72B8]"
         >
           <ArrowLeft size={17} />
-
-          Back to dashboard
+          Back
         </button>
 
-
-        {/* ================= INTRO ================= */}
-
         <div className="text-center">
-
           <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#79A4E8]">
-            Child's screening
+            {(question.category || "").replaceAll("_", " ")}
           </p>
 
-          <h1 className="mt-3 font-[Quicksand] text-3xl font-bold leading-tight text-[#243B67] md:text-4xl">
-            Let's get started
+          <p className="mt-2 text-xs font-semibold text-[#9AA6B7]">
+            Question {currentQuestion + 1} of {questions.length}
+          </p>
+        </div>
+
+        <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#EAF0F6]">
+          <div
+            className="h-full rounded-full bg-[#79A4E8] transition-all duration-500"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <div className="mt-8 rounded-[32px] border border-[#E8EEF5] bg-white p-7 shadow-[0_20px_60px_rgba(55,80,120,0.07)] md:p-10">
+          <h1 className="font-[Quicksand] text-2xl font-bold leading-relaxed text-[#243B67] md:text-3xl">
+            {question.question_text}
           </h1>
 
-          <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#71809A]">
-            Choose how you'd like to complete {childName}'s screening.
+          <p className="mt-3 text-sm leading-6 text-[#8190A7]">
+            Choose the answer that best describes what you usually observe.
           </p>
 
-        </div>
+          <div className="mt-8 space-y-3">
+            {options.map((option) => {
+              const selected = selectedAnswer === option;
 
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => selectAnswer(option)}
+                  className={`flex w-full items-center gap-4 rounded-2xl border px-5 py-4 text-left transition ${
+                    selected
+                      ? "border-[#79A4E8] bg-[#F1F7FE] shadow-sm"
+                      : "border-[#E4EAF1] bg-white hover:border-[#BFD3EB] hover:bg-[#FAFCFE]"
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                      selected
+                        ? "border-[#568FE0] bg-[#568FE0]"
+                        : "border-[#C8D3E0]"
+                    }`}
+                  >
+                    {selected && (
+                      <span className="h-2 w-2 rounded-full bg-white" />
+                    )}
+                  </span>
 
-        {/* ================= ACTIVITY CARDS ================= */}
-
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-
-
-          {/* QUESTIONNAIRE */}
-
-          <ActivityCard
-            icon={<ClipboardList size={22} />}
-            illustration="/illustrations/questionnaire.png"
-            title="Questionnaire"
-            description="Answer questions based on what you've observed."
-            completed={questionnaireCompleted}
-            onClick={startQuestionnaire}
-            actionText={questionnaireCompleted ? "Review" : "Start"}
-          />
-
-
-          {/* VIDEO ACTIVITY */}
-
-          <ActivityCard
-            icon={<Video size={22} />}
-            illustration="/illustrations/video-activity.png"
-            title="Video activity"
-            description="Follow a simple parent script and record your child."
-            completed={videoCompleted}
-            onClick={startVideo}
-            actionText={videoCompleted ? "Review video" : "View script"}
-          />
-
-        </div>
-
-
-        {/* ================= NOTE ================= */}
-
-        <p className="mt-8 text-center text-sm text-[#8190A7]">
-          You can complete either activity first.
-        </p>
-
-
-        {/* ================= CONTINUE ================= */}
-
-        {completedCount === 2 && (
-
-          <div className="mt-10 flex justify-center">
-
-            <button
-              onClick={() =>
-                navigate(`/screening/${childId}/results`)
-              }
-              className="flex items-center gap-2 rounded-full bg-[#4E8DE3] px-7 py-3.5 font-bold text-white shadow-[0_10px_25px_rgba(78,141,227,0.20)] transition hover:bg-[#397CCF]"
-            >
-              See screening results
-
-              <ArrowRight size={18} />
-
-            </button>
-
+                  <span
+                    className={`text-sm font-semibold ${
+                      selected ? "text-[#344C72]" : "text-[#71809A]"
+                    }`}
+                  >
+                    {option}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-        )}
+          <button
+            onClick={goNext}
+            disabled={selectedAnswer === undefined || selectedAnswer === null}
+            className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#4E8DE3] px-6 py-4 font-bold text-white transition hover:bg-[#397CCF] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {currentQuestion === questions.length - 1
+              ? "Complete questionnaire"
+              : "Next question"}
+            <ArrowRight size={18} />
+          </button>
 
+          {(selectedAnswer === undefined || selectedAnswer === null) && (
+            <p className="mt-3 text-center text-xs text-[#9AA6B7]">
+              Select an answer to continue.
+            </p>
+          )}
+        </div>
+
+        <p className="mx-auto mt-6 max-w-xl text-center text-xs leading-5 text-[#98A4B5]">
+          There are no right or wrong answers. Please choose the response
+          that best reflects what you have observed.
+        </p>
       </section>
-
     </main>
   );
 }
 
-
-/* =========================================================
-   ACTIVITY CARD
-========================================================= */
-
-function ActivityCard({
-  icon,
-  illustration,
-  title,
-  description,
-  completed,
-  onClick,
-  actionText,
-}) {
-  return (
-
-    <button
-      type="button"
-      onClick={onClick}
-      className="group relative flex flex-col items-start overflow-hidden rounded-[28px] border border-[#E8EEF5] bg-white p-6 text-left shadow-[0_14px_45px_rgba(55,80,120,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(55,80,120,0.10)]"
-    >
-
-      {completed && (
-
-        <div className="absolute right-5 top-5 flex items-center gap-1.5 rounded-full bg-[#EAF7EF] px-3 py-1.5 text-xs font-bold text-[#62A878]">
-
-          <Check size={13} />
-
-          Completed
-
-        </div>
-
-      )}
-
-
-      {/* SMALL IMAGE */}
-
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F3F8FD] p-3">
-
-        <img
-          src={illustration}
-          alt=""
-          className="h-full w-full object-contain"
-        />
-
-      </div>
-
-
-      {/* CONTENT */}
-
-      <div className="mt-5 flex items-center gap-2 text-[#6E9BE5]">
-
-        {icon}
-
-        <h3 className="font-[Quicksand] text-lg font-bold text-[#344C72]">
-          {title}
-        </h3>
-
-      </div>
-
-      <p className="mt-2 text-sm leading-6 text-[#8190A7]">
-        {description}
-      </p>
-
-
-      <span className="mt-5 flex items-center gap-1.5 text-sm font-bold text-[#568FE0] transition group-hover:gap-2.5 group-hover:text-[#397CCF]">
-        {actionText}
-        <ArrowRight size={16} />
-      </span>
-
-    </button>
-  );
-}
-
-export default Screening;
+export default Questionnaire;

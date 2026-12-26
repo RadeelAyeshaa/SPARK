@@ -1,47 +1,19 @@
-import { useNavigate } from "react-router-dom";
-import logo from "../../assets/logos/spark-logo.png";
+import { Link } from "react-router-dom";
 
-function Logo({ size = "normal", clickable = true }) {
-  const navigate = useNavigate();
-
-  const sizes = {
-    small: "h-10",
-    normal: "h-14",
-    large: "h-20",
-  };
-
-  const content = (
-    <div className="flex items-center gap-3">
-      <img
-        src={logo}
-        alt="SPARK"
-        className={`${sizes[size]} w-auto object-contain`}
-      />
-
-      <div className="leading-tight">
-        <div className="font-[Quicksand] text-xl font-bold text-[#243B67]">
-          SPARK
-        </div>
-
-        <div className="text-[10px] font-semibold tracking-wide text-[#7896C1]">
-          Screening Program for Autism Risk in Kids
-        </div>
-      </div>
-    </div>
-  );
-
-  if (!clickable) {
-    return content;
-  }
-
+/* SPARK wordmark: a small tilted marigold block + lowercase "spark" */
+function Logo({ light = false, to = "/dashboard", size = "normal" }) {
+  const text = { small: "text-xl", normal: "text-2xl", large: "text-3xl" }[size];
   return (
-    <button
-      type="button"
-      onClick={() => navigate("/dashboard")}
-      className="transition duration-200 hover:scale-[1.02]"
-    >
-      {content}
-    </button>
+    <Link to={to} className="inline-flex items-center gap-2" aria-label="SPARK home">
+      <span className="inline-block h-4 w-4 rotate-12 rounded-[3px] bg-marigold" />
+      <span
+        className={`font-[family-name:var(--font-display)] ${text} font-extrabold tracking-tight ${
+          light ? "text-white" : "text-ink"
+        }`}
+      >
+        spark
+      </span>
+    </Link>
   );
 }
 

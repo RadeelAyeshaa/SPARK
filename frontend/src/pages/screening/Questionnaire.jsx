@@ -1,33 +1,95 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { AlertTriangle, ArrowRight, Loader2 } from "lucide-react";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ClipboardList,
-} from "lucide-react";
-import { getScreeningQuestions } from "../../services/questionService";
-import { saveQuestionnaireAnswers } from "../../services/screeningSessionService";
+  clearScreeningHistory,
+  getScreeningHistory,
+  getScreeningQuestions,
+  predictQuestionnaire,
+  saveScreeningToHistory,
+} from "../../services/questionService";
+import {
+  BackLink,
+  Badge,
+  Bar,
+  Button,
+  Card,
+  DISPLAY,
+  Eyebrow,
+  formatDateTime,
+  Loading,
+  Notice,
+  tone,
+} from "../../components/ui";
+
+const SUBSCORE_LABELS = {
+  social: "Social interaction",
+  communication: "Communication",
+  behaviour: "Play & behaviour",
+};
+
+const LETTERS = ["A", "B", "C", "D", "E"];
+
+// Each answer is stored as the option's position (0-4) = the score the model expects.
+const answerKey = (q) => q.feature_key || q.question_id;
+
+// Every completed questionnaire for this child, newest first.
+function ScreeningHistory({ history, onClear }) {
+  return (
+    <div>
+      <div className="flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-ink">Previous screenings ({history.length})</h2>
+        <button onClick={onClear} className="text-xs font-semibold text-muted hover:text-danger">
+          Clear history
+        </button>
+      </div>
+      <ul className="mt-3 divide-y-2 divide-line rounded-lg border-2 border-line">
+        {history.map((h, i) => (
+          <li key={h.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
+            <span className="text-muted">
+              {i === 0 && <b className="mr-1.5 text-ink">Latest</b>}
+              {formatDateTime(h.completed_at)}
+              <span className="ml-2 hidden opacity-70 sm:inline">
+                total {h.result.total_score}/{h.result.max_total_score}
+              </span>
+            </span>
+            <Badge color={h.result.color} className="shrink-0">
+              {h.result.category} · {h.result.severity_score}%
+            </Badge>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function Questionnaire() {
   const navigate = useNavigate();
   const { childId } = useParams();
+  const storageKey = `spark_questionnaire_${childId}`;
 
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState({});
-  const [saved, setSaved] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState("");
+  const [answers, setAnswers] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey)) || {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [result, setResult] = useState(null);
+  const [history, setHistory] = useState(() => getScreeningHistory(childId));
 
   useEffect(() => {
     async function loadQuestions() {
       try {
-        const data = await getScreeningQuestions();
-        setQuestions(data || []);
+        setQuestions(await getScreeningQuestions());
       } catch (err) {
         setError("Unable to load screening questions.");
         console.error(err);
@@ -35,291 +97,318 @@ function Questionnaire() {
         setLoading(false);
       }
     }
-
     loadQuestions();
   }, []);
 
-  const question = questions[currentQuestion];
-  const selectedAnswer = question ? answers[question.id || currentQuestion] : null;
-  const progress = questions.length > 0 ? ((currentQuestion + 1) / questions.length) * 100 : 0;
+  // Save progress so parents can finish later (FE-6)
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(answers));
+    } catch {
+      /* storage unavailable – ignore */
+    }
+  }, [answers, storageKey]);
 
-  const selectAnswer = (answer) => {
+  const question = questions[currentQuestion];
+  const selectedAnswer = question ? answers[answerKey(question)] : undefined;
+  const hasAnswer = selectedAnswer !== undefined && selectedAnswer !== null;
+  const isLast = currentQuestion === questions.length - 1;
+
+  const selectAnswer = (score) => {
     if (!question) return;
-    setAnswers((previous) => ({
-      ...previous,
-      [question.id || currentQuestion]: answer,
-    }));
+    setAnswers((previous) => ({ ...previous, [answerKey(question)]: score }));
   };
 
   const goBack = () => {
     if (currentQuestion === 0) {
-      navigate(`/screening/${childId}`);
+      navigate("/dashboard");
       return;
     }
-
     setCurrentQuestion((previous) => previous - 1);
   };
 
-  const goNext = async () => {
-    if (!selectedAnswer) return;
+  const submit = async () => {
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const payload = {};
+      questions.forEach((q) => {
+        payload[answerKey(q)] = answers[answerKey(q)];
+      });
+      const prediction = await predictQuestionnaire(payload);
+      setResult(prediction);
+      setHistory(saveScreeningToHistory(childId, payload, prediction));
+      sessionStorage.setItem(`spark_questionnaire_result_${childId}`, JSON.stringify(prediction));
+      localStorage.removeItem(storageKey);
+    } catch (err) {
+      console.error(err);
+      setSubmitError(
+        "We couldn't analyse the answers. Please make sure the SPARK server is running and try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-    if (currentQuestion < questions.length - 1) {
+  const goNext = () => {
+    if (!hasAnswer || submitting) return;
+    if (!isLast) {
       setCurrentQuestion((previous) => previous + 1);
       return;
     }
-
-    setSaving(true);
-    setSaveError("");
-
-    try {
-      await saveQuestionnaireAnswers(childId, answers);
-      setSaved(true);
-    } catch (err) {
-      setSaveError("We couldn't save your answers. Please try again.");
-      console.error(err);
-    } finally {
-      setSaving(false);
-    }
+    submit();
   };
+
+  // Keyboard: 1–5 or A–E picks an answer, Enter goes on
+  useEffect(() => {
+    if (!question || result) return;
+    const onKey = (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      const options = question.options || [];
+      const byNumber = Number(e.key) - 1;
+      const byLetter = LETTERS.indexOf(e.key.toUpperCase());
+      const index = byNumber >= 0 && byNumber < 5 ? byNumber : byLetter;
+      if (index >= 0 && index < options.length) selectAnswer(index);
+      else if (e.key === "Enter") goNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   const startOver = () => {
     setAnswers({});
     setCurrentQuestion(0);
-    setSaved(false);
-    setSaveError("");
+    setResult(null);
+    setSubmitError("");
   };
 
-  // ------------------------------------------
-  // LOADING STATE
-  // ------------------------------------------
-  if (loading) {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FFFDF7]">
-        <p className="font-semibold text-[#8190A7]">Loading questions...</p>
-      </main>
-    );
-  }
+  const clearHistory = () => {
+    clearScreeningHistory(childId);
+    setHistory([]);
+  };
 
-  // ------------------------------------------
-  // ERROR / EMPTY STATE
-  // ------------------------------------------
+  if (loading) return <Loading label="Loading questions..." />;
+
   if (error || questions.length === 0) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FFFDF7] px-6">
-        <div className="w-full max-w-md rounded-[32px] border border-[#E8EEF5] bg-white p-8 text-center shadow-[0_20px_60px_rgba(55,80,120,0.07)]">
-          <p className="text-sm font-bold text-red-500">
-            {error || "No screening questions available at this time."}
-          </p>
-          <button
-            onClick={() => navigate(`/screening/${childId}`)}
-            className="mt-6 rounded-full bg-[#4E8DE3] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#397CCF]"
-          >
-            Back to screening
-          </button>
-        </div>
-      </main>
+      <section className="mx-auto max-w-md px-5 py-16">
+        <Card className="text-center">
+          <Notice>{error || "No screening questions are available at this time."}</Notice>
+          <Button className="mt-6" onClick={() => navigate("/dashboard")}>
+            Back to dashboard
+          </Button>
+        </Card>
+      </section>
     );
   }
 
-  // ------------------------------------------
-  // COMPLETION SCREEN
-  // ------------------------------------------
-  if (saved) {
+  // ============================================================ RESULT
+  if (result) {
+    const t = tone(result.color);
+
     return (
-      <main className="min-h-screen bg-[#FFFDF7]">
-        <header className="border-b border-[#EEF1F5] bg-white/90">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-10">
-            <button
-              onClick={() => navigate("/dashboard")}
-              className="font-[Quicksand] text-xl font-bold text-[#243B67]"
-            >
-              SPARK
-            </button>
+      <section className="mx-auto max-w-6xl px-5 py-10 lg:px-8 lg:py-14">
+        <BackLink onClick={() => navigate("/dashboard")}>Back to dashboard</BackLink>
 
-            <span className="text-sm font-semibold text-[#8190A7]">
-              Questionnaire
-            </span>
-          </div>
-        </header>
+        <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+          {/* Main result */}
+          <Card>
+            <Eyebrow>Questionnaire result</Eyebrow>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <h1 className={`${DISPLAY} text-4xl font-extrabold tracking-tight ${t.text}`}>
+                {result.category}
+              </h1>
+              <Badge color={result.color}>{result.severity_level} severity</Badge>
+            </div>
+            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-ink">{result.recommendation}</p>
 
-        <section className="mx-auto flex min-h-[75vh] max-w-2xl items-center justify-center px-6 py-12">
-          <div className="w-full rounded-[32px] border border-[#E8EEF5] bg-white p-8 text-center shadow-[0_20px_60px_rgba(55,80,120,0.07)] md:p-12">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF7EF]">
-              <Check size={30} className="text-[#62A878]" />
+            <div className="mt-7 rounded-lg border-2 border-line p-4">
+              <div className="flex items-baseline justify-between">
+                <span className="text-sm font-semibold text-ink">Severity score</span>
+                <span className={`${DISPLAY} text-2xl font-bold text-ink`}>
+                  {result.severity_score}
+                  <span className="text-sm font-medium text-muted"> / 100</span>
+                </span>
+              </div>
+              <Bar value={Math.max(result.severity_score, 2)} className={t.bar} height="h-3" />
+              <p className="mt-2 text-xs text-muted">Model confidence: {result.confidence}%</p>
             </div>
 
-            <p className="mt-7 text-sm font-bold uppercase tracking-[0.12em] text-[#79A4E8]">
-              Activity complete
-            </p>
+            {result.needs_followup && (
+              <Notice type="warning" className="mt-4 flex gap-2">
+                <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+                The answers sit close to the decision boundary, so this result is uncertain. A
+                follow-up with a professional is a good idea.
+              </Notice>
+            )}
 
-            <h1 className="mt-3 font-[Quicksand] text-3xl font-bold text-[#243B67]">
-              Thank you for sharing.
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#71809A]">
-              Your answers have been recorded for this screening. You can now
-              continue with the guided video activity.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <button
-                onClick={() => navigate(`/screening/${childId}`)}
-                className="flex flex-1 items-center justify-center rounded-full border border-[#DCE4EF] px-6 py-3 font-bold text-[#568FE0] transition hover:bg-[#F7FAFD]"
-              >
-                Back to screening
-              </button>
-
-              <button
-                onClick={() => navigate(`/screening/${childId}/video-intro`)}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#4E8DE3] px-6 py-3 font-bold text-white transition hover:bg-[#397CCF]"
-              >
-                Continue to video
-                <ArrowRight size={17} />
-              </button>
-            </div>
-
-            <button
-              onClick={startOver}
-              className="mt-6 text-xs font-bold text-[#8A98AC] hover:text-[#568FE0]"
-            >
-              Start questionnaire again
-            </button>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
-  // ------------------------------------------
-  // QUESTION SCREEN
-  // ------------------------------------------
-  return (
-    <main className="min-h-screen bg-[#FFFDF7]">
-      {/* HEADER */}
-      <header className="border-b border-[#EEF1F5] bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-10">
-          
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#8190A7]">
-            <ClipboardList size={16} />
-            Questionnaire
-          </div>
-        </div>
-      </header>
-
-      {/* MAIN */}
-      <section className="mx-auto max-w-3xl px-6 py-10 lg:py-14">
-        {/* BACK */}
-        <button
-          onClick={goBack}
-          className="mb-8 flex items-center gap-2 text-sm font-bold text-[#568FE0] transition hover:text-[#3D72B8]"
-        >
-          <ArrowLeft size={17} />
-          Back
-        </button>
-
-        {/* INTRO LABEL */}
-        <div className="text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#79A4E8]">
-            {question.category}
-          </p>
-
-          <p className="mt-2 text-xs font-semibold text-[#9AA6B7]">
-            Question {currentQuestion + 1} of {questions.length}
-          </p>
-        </div>
-
-        {/* PROGRESS */}
-        <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#EAF0F6]">
-          <div
-            className="h-full rounded-full bg-[#79A4E8] transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-
-        {/* QUESTION CARD */}
-        <div className="mt-8 rounded-[32px] border border-[#E8EEF5] bg-white p-7 shadow-[0_20px_60px_rgba(55,80,120,0.07)] md:p-10">
-          <h1 className="font-[Quicksand] text-2xl font-bold leading-relaxed text-[#243B67] md:text-3xl">
-            {question.question || question.question_text}
-          </h1>
-
-          <p className="mt-3 text-sm leading-6 text-[#8190A7]">
-            Choose the answer that best describes what you usually observe.
-          </p>
-
-          {/* OPTIONS */}
-          <div className="mt-8 space-y-3">
-            {(question.options || []).map((option) => {
-              const selected = selectedAnswer === option;
-
-              return (
-                <button
-                  key={option}
-                  onClick={() => selectAnswer(option)}
-                  className={`flex w-full items-center gap-4 rounded-2xl border px-5 py-4 text-left transition ${
-                    selected
-                      ? "border-[#79A4E8] bg-[#F1F7FE] shadow-sm"
-                      : "border-[#E4EAF1] bg-white hover:border-[#BFD3EB] hover:bg-[#FAFCFE]"
+            <h2 className="mt-8 text-sm font-semibold text-ink">What influenced this result most</h2>
+            <ul className="mt-3 space-y-2">
+              {result.top_factors.map((f) => (
+                <li
+                  key={f.feature_key}
+                  className={`flex gap-3 rounded-lg border-2 px-4 py-3 text-sm ${
+                    f.direction === "concern" ? "border-danger/20 bg-danger-soft" : "border-ok/20 bg-ok-soft"
                   }`}
                 >
                   <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition ${
-                      selected
-                        ? "border-[#568FE0] bg-[#568FE0]"
-                        : "border-[#C8D3E0]"
+                    className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${
+                      f.direction === "concern" ? "bg-danger" : "bg-ok"
                     }`}
-                  >
-                    {selected && (
-                      <span className="h-2 w-2 rounded-full bg-white" />
-                    )}
+                  />
+                  <span>
+                    <span className="font-semibold text-ink">{f.factor}</span>
+                    <span className="block text-xs text-muted">
+                      Q{f.question_number}: you answered “{f.answer}”
+                    </span>
                   </span>
+                </li>
+              ))}
+            </ul>
 
-                  <span
-                    className={`text-sm font-semibold ${
-                      selected ? "text-[#344C72]" : "text-[#71809A]"
-                    }`}
-                  >
-                    {option}
-                  </span>
-                </button>
-              );
-            })}
+            <h2 className="mt-8 text-sm font-semibold text-ink">Area scores</h2>
+            <div className="mt-3 grid gap-4 sm:grid-cols-3">
+              {Object.entries(result.subscores).map(([key, s]) => (
+                <div key={key} className="rounded-lg border-2 border-line p-3.5">
+                  <p className="text-xs text-muted">{SUBSCORE_LABELS[key] || key}</p>
+                  <p className={`${DISPLAY} mt-1 text-2xl font-bold text-ink`}>{s.percent}%</p>
+                  <div className="mt-2">
+                    <Bar value={s.percent} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-muted">Higher % = more concerns reported in that area.</p>
+
+            <p className="mt-8 border-t-2 border-line pt-5 text-xs leading-5 text-muted">{result.disclaimer}</p>
+          </Card>
+
+          {/* Side column */}
+          <div className="space-y-6">
+            <div className="rounded-xl bg-brand p-6 text-white">
+              <Eyebrow className="!text-white/60">Next step</Eyebrow>
+              <h2 className={`${DISPLAY} mt-2 text-2xl font-bold`}>Record a play video</h2>
+              <p className="mt-2 text-sm leading-6 text-white/75">
+                The video checks eye contact, response to name, expressions and repetitive movements.
+                It takes 2–3 minutes.
+              </p>
+              <button
+                onClick={() => navigate(`/screening/${childId}/video-intro`)}
+                className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-marigold text-sm font-semibold text-ink transition hover:brightness-95"
+              >
+                Continue to video <ArrowRight size={16} />
+              </button>
+            </div>
+
+            <Card className="!p-5">
+              {history.length > 1 ? (
+                <ScreeningHistory history={history} onClear={clearHistory} />
+              ) : (
+                <p className="text-sm text-muted">This is the first screening for this child.</p>
+              )}
+              <Button variant="secondary" className="mt-4 w-full" onClick={startOver}>
+                Answer the questions again
+              </Button>
+            </Card>
           </div>
-
-          {/* NEXT */}
-          <button
-            onClick={goNext}
-            disabled={!selectedAnswer || saving}
-            className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#4E8DE3] px-6 py-4 font-bold text-white transition hover:bg-[#397CCF] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {saving
-              ? "Saving..."
-              : currentQuestion === questions.length - 1
-              ? "Complete questionnaire"
-              : "Next question"}
-            <ArrowRight size={18} />
-          </button>
-
-          {!selectedAnswer && !saving && (
-            <p className="mt-3 text-center text-xs text-[#9AA6B7]">
-              Select an answer to continue.
-            </p>
-          )}
-
-          {saveError && (
-            <p className="mt-3 text-center text-xs font-semibold text-red-500">
-              {saveError}
-            </p>
-          )}
         </div>
-       
-
-        {/* FOOTNOTE */}
-        <p className="mx-auto mt-6 max-w-xl text-center text-xs leading-5 text-[#98A4B5]">
-          There are no right or wrong answers. Please choose the response that
-          best reflects what you have observed.
-        </p>
       </section>
-    </main>
+    );
+  }
+
+  // ============================================================ QUESTION
+  const options = question.options || [];
+
+  return (
+    <section className="mx-auto max-w-3xl px-5 py-10 lg:py-14">
+      <BackLink onClick={goBack}>{currentQuestion === 0 ? "Back to dashboard" : "Previous question"}</BackLink>
+
+      {/* Progress */}
+      <div className="flex items-center justify-between text-sm">
+        <Eyebrow>{(question.category || "Questionnaire").replaceAll("_", " ")}</Eyebrow>
+        <span className="font-semibold text-ink">
+          {currentQuestion + 1}
+          <span className="font-normal text-muted"> / {questions.length}</span>
+        </span>
+      </div>
+      <div className="mt-3 flex gap-1.5">
+        {questions.map((q, i) => {
+          const done = answers[answerKey(q)] !== undefined;
+          return (
+            <button
+              key={answerKey(q)}
+              onClick={() => (done || i <= currentQuestion ? setCurrentQuestion(i) : null)}
+              aria-label={`Question ${i + 1}`}
+              className={`h-1.5 flex-1 rounded-full transition ${
+                i === currentQuestion ? "bg-ink" : done ? "bg-brand/40" : "bg-line"
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      <Card className="mt-8">
+        <h1 className={`${DISPLAY} text-2xl font-bold leading-snug tracking-tight text-ink md:text-3xl`}>
+          {question.question_text}
+        </h1>
+        <p className="mt-2 text-sm text-muted">Choose the answer that best describes what you usually see.</p>
+
+        <div className="mt-7 space-y-2.5" role="radiogroup">
+          {options.map((option, index) => {
+            const selected = selectedAnswer === index;
+            return (
+              <button
+                key={option}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => selectAnswer(index)}
+                className={`flex w-full items-center gap-4 rounded-[10px] border-2 px-4 py-3.5 text-left transition ${
+                  selected ? "border-ink bg-brand-soft" : "border-line bg-surface hover:border-muted"
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold transition ${
+                    selected ? "bg-brand text-white" : "bg-paper text-muted"
+                  }`}
+                >
+                  {LETTERS[index]}
+                </span>
+                <span className={`text-[15px] ${selected ? "font-semibold text-ink" : "text-ink"}`}>{option}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Button size="lg" className="mt-7 w-full" onClick={goNext} disabled={!hasAnswer || submitting}>
+          {submitting ? (
+            <>
+              <Loader2 size={18} className="animate-spin" /> Analysing answers...
+            </>
+          ) : (
+            <>
+              {isLast ? "See the result" : "Next question"} <ArrowRight size={17} />
+            </>
+          )}
+        </Button>
+
+        <p className="mt-3 text-center text-xs text-muted">
+          {hasAnswer ? "Tip: press 1–5 to answer and Enter to continue." : "Select an answer to continue."}
+        </p>
+        <Notice className="mt-3">{submitError}</Notice>
+      </Card>
+
+      <p className="mx-auto mt-6 max-w-xl text-center text-xs leading-5 text-muted">
+        There are no right or wrong answers. Your progress is saved automatically, so you can finish
+        later.
+      </p>
+
+      {currentQuestion === 0 && history.length > 0 && (
+        <Card className="mt-8 !p-5">
+          <ScreeningHistory history={history} onClear={clearHistory} />
+        </Card>
+      )}
+    </section>
   );
 }
 

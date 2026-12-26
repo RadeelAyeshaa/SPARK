@@ -1,6 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "../services/supabaseClient";
+import { Loading } from "./ui";
 
 function ProtectedRoute() {
   const [loading, setLoading] = useState(true);
@@ -11,7 +12,6 @@ function ProtectedRoute() {
       const {
         data: { session },
       } = await supabase.auth.getSession();
-
       setSession(session);
       setLoading(false);
     };
@@ -25,21 +25,13 @@ function ProtectedRoute() {
       setLoading(false);
     });
 
-    return () => {
-      subscription.unsubscribe();
-    };
+    return () => subscription.unsubscribe();
   }, []);
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFFDF7]">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#DCEAFF] border-t-[#4E8DE3]" />
-
-          <p className="text-sm font-semibold text-[#71809A]">
-            Loading SPARK...
-          </p>
-        </div>
+      <div className="flex min-h-screen items-center justify-center bg-paper">
+        <Loading label="Loading SPARK..." />
       </div>
     );
   }

@@ -1,24 +1,50 @@
-:root{
+/* SPARK design tokens (Tailwind v4).
+   Use them as classes, e.g. bg-brand, text-ink, border-line, hover:bg-brand-dark.
+   Display font in classes: font-[family-name:var(--font-display)] */
 
---primary:#3B82F6;
---primary-dark:#2563EB;
+@theme {
+  /* Brand: charcoal */
+  --color-brand: #2b2f36;
+  --color-brand-dark: #1c1f24;
+  --color-brand-soft: #eceef1;
 
---secondary:#8FD3FF;
+  /* Toy-block accents */
+  --color-marigold: #f2b33d;
+  --color-coral: #e8735a;
+  --color-mint: #7cc6a4;
+  --color-sky: #6fb3e0;
 
---background:#F8FCFF;
+  /* Surfaces and text */
+  --color-paper: #faf7f2;
+  --color-surface: #ffffff;
+  --color-ink: #22252b;
+  --color-muted: #6b6f76;
+  --color-line: #e4e1dc;
 
---text:#2E3A59;
+  /* Result colours */
+  --color-ok: #2f8f5b;
+  --color-ok-soft: #e6f4ec;
+  --color-warn: #a86b12;
+  --color-warn-soft: #fdf3e1;
+  --color-danger: #c2412d;
+  --color-danger-soft: #fbe9e5;
 
---success:#7ED6B3;
+  /* Fonts */
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Public Sans", sans-serif;
+}
 
---warning:#FFD86B;
-
---danger:#FF8E8E;
-
---card:#FFFFFF;
-
---shadow:0 15px 40px rgba(59,130,246,.08);
-
---radius:30px;
-
+/* Old variables, kept so older pages still work, recoloured to the new palette */
+:root {
+  --primary: #2b2f36;
+  --primary-dark: #1c1f24;
+  --secondary: #6fb3e0;
+  --background: #faf7f2;
+  --text: #22252b;
+  --success: #2f8f5b;
+  --warning: #f2b33d;
+  --danger: #c2412d;
+  --card: #ffffff;
+  --shadow: none;
+  --radius: 10px;
 }

@@ -1,0 +1,152 @@
+[
+  {
+    "question_number": 1,
+    "qchat_item": 1,
+    "feature_key": "qchat1recode",
+    "category": "social",
+    "question_text": "Does your child look at you when you call his/her name?",
+    "options": [
+      "Always",
+      "Usually",
+      "Sometimes",
+      "Rarely",
+      "Never"
+    ],
+    "factor_label": "Responds less to name"
+  },
+  {
+    "question_number": 2,
+    "qchat_item": 2,
+    "feature_key": "qchat2recode",
+    "category": "social",
+    "question_text": "How easy is it for you to get eye contact with your child?",
+    "options": [
+      "Very easy",
+      "Quite easy",
+      "Quite difficult",
+      "Very difficult",
+      "Impossible"
+    ],
+    "factor_label": "Limited eye contact"
+  },
+  {
+    "question_number": 3,
+    "qchat_item": 5,
+    "feature_key": "qchat5recode",
+    "category": "communication",
+    "question_text": "Does your child point to ASK for something he/she wants (e.g. a toy that is out of reach)?",
+    "options": [
+      "Many times a day",
+      "A few times a day",
+      "A few times a week",
+      "Less than once a week",
+      "Never"
+    ],
+    "factor_label": "Rarely points to ask for things"
+  },
+  {
+    "question_number": 4,
+    "qchat_item": 6,
+    "feature_key": "qchat6recode",
+    "category": "communication",
+    "question_text": "Does your child point just to SHOW you something interesting (e.g. a dog or an aeroplane), not because he/she wants it?",
+    "options": [
+      "Many times a day",
+      "A few times a day",
+      "A few times a week",
+      "Less than once a week",
+      "Never"
+    ],
+    "factor_label": "Rarely points to share interest"
+  },
+  {
+    "question_number": 5,
+    "qchat_item": 9,
+    "feature_key": "qchat9recode",
+    "category": "behaviour",
+    "question_text": "Does your child pretend play (e.g. care for dolls, talk on a toy phone)?",
+    "options": [
+      "Many times a day",
+      "A few times a day",
+      "A few times a week",
+      "Less than once a week",
+      "Never"
+    ],
+    "factor_label": "Little pretend play"
+  },
+  {
+    "question_number": 6,
+    "qchat_item": 10,
+    "feature_key": "qchat10recode",
+    "category": "social",
+    "question_text": "Does your child follow where you are looking?",
+    "options": [
+      "Many times a day",
+      "A few times a day",
+      "A few times a week",
+      "Less than once a week",
+      "Never"
+    ],
+    "factor_label": "Rarely follows your gaze"
+  },
+  {
+    "question_number": 7,
+    "qchat_item": 15,
+    "feature_key": "qchat15recode",
+    "category": "social",
+    "question_text": "If you or someone in the family is visibly upset, does your child try to comfort them (e.g. hugging, stroking hair)?",
+    "options": [
+      "Always",
+      "Usually",
+      "Sometimes",
+      "Rarely",
+      "Never"
+    ],
+    "factor_label": "Rarely tries to comfort others"
+  },
+  {
+    "question_number": 8,
+    "qchat_item": 17,
+    "feature_key": "qchat17recode",
+    "category": "communication",
+    "question_text": "How would you describe your child's first words?",
+    "options": [
+      "Very typical",
+      "Quite typical",
+      "Slightly unusual",
+      "Very unusual",
+      "My child does not speak yet"
+    ],
+    "factor_label": "Unusual first words"
+  },
+  {
+    "question_number": 9,
+    "qchat_item": 19,
+    "feature_key": "qchat19recode",
+    "category": "communication",
+    "question_text": "Does your child use simple gestures (e.g. waving goodbye)?",
+    "options": [
+      "Many times a day",
+      "A few times a day",
+      "A few times a week",
+      "Less than once a week",
+      "Never"
+    ],
+    "factor_label": "Uses few gestures"
+  },
+  {
+    "question_number": 10,
+    "qchat_item": 25,
+    "feature_key": "qchat25recode",
+    "category": "behaviour",
+    "question_text": "Does your child stare at nothing with no apparent purpose?",
+    "options": [
+      "Never",
+      "Less than once a week",
+      "A few times a week",
+      "A few times a day",
+      "Many times a day"
+    ],
+    "factor_label": "Stares at nothing"
+  }
+]
