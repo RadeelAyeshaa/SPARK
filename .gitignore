@@ -26,3 +26,16 @@ __pycache__/
 venv/
 
 !.env.example
+
+# Too big for GitHub (100 MB limit) - share by Google Drive
+*.safetensors
+backend/video/models/r2plus1d_18.pth
+module_07_video/ssbd_colab.zip
+
+# Datasets and children's videos - never upload
+module_07_video/data/
+module_07_video/test_videos/
+module_07_video/ssbd-release/
+module_07_video/ssbdplus-dataset-main/
+module_05_questionnaire/data/
+kernel.errors.txt

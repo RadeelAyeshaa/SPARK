@@ -1,0 +1,18 @@
+{
+  "model_name": "LogisticRegression",
+  "best_params": {
+    "clf__C": 0.1
+  },
+  "features": [
+    "qchat1recode",
+    "qchat2recode",
+    "qchat5recode",
+    "qchat6recode",
+    "qchat9recode",
+    "qchat10recode",
+    "qchat15recode",
+    "qchat17recode",
+    "qchat19recode",
+    "qchat25recode"
+  ]
+}

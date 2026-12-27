@@ -195,7 +195,7 @@
     "id": "kb_0025",
     "category": "app_usage",
     "question": "What is SPARK, and what does this app do?",
-    "answer": "SPARK (Screening Program for Autism Risk in Kids) is a free, web-based AI screening tool that helps parents and health workers check for early signs of autism in children aged 12-72 months. It analyzes a short home video and a parent questionnaire together, then provides a risk category, an explanation of the key factors behind that result, and suggested home activities. It is a screening aid, not a diagnostic tool.",
+    "answer": "SPARK (Screening Program for Autism Risk in Kids) is a free, web-based AI screening tool that helps parents check for early signs of autism in children aged 12 to 36 months. It uses a 10-question questionnaire and a short play video, then shows a result with a plain explanation. It is a screening aid, not a diagnosis.",
     "source": "internal",
     "source_url": null
   },
@@ -203,7 +203,7 @@
     "id": "kb_0026",
     "category": "app_usage",
     "question": "How do I use this app? What are the steps to use SPARK?",
-    "answer": "It takes about 10-15 minutes: 1) Create an account or sign in. 2) On the dashboard, add your child. 3) Open your child's screening. It has two activities, and you can do either one first. 4) Questionnaire: answer 10 short questions about what you have observed. 5) Video activity: read the short parent script, then record your child in the app for about 3-5 minutes and submit the video. 6) When both are complete, choose 'See screening results'.",
+    "answer": "A screening takes about 10 minutes, plus the time to analyze the video: 1) Create an account or sign in. 2) On the dashboard, choose 'Add child' and enter your child's name and date of birth. 3) Choose 'Start screening' and answer the 10 questions. Your questionnaire result appears straight away. 4) Choose 'Continue to video'. Record 2-3 minutes of play with your child, or upload a video. 5) Choose 'Analyse video' and keep the page open until the video observations appear. 6) Share both results with your child's doctor if either one shows concerns.",
     "source": "internal",
     "source_url": null
   },
@@ -211,7 +211,7 @@
     "id": "kb_0027",
     "category": "app_usage",
     "question": "How long should the video recording be for this screening tool?",
-    "answer": "Your video should be about 3 to 5 minutes long. Record in a quiet, well-lit place with your child's face visible for most of the clip. You can re-record it as many times as you like.",
+    "answer": "About 2 to 3 minutes. Recording stops by itself at 3 minutes, and at least 1 minute is best. Use a bright room, place the phone or laptop at your child's eye level 1-2 metres away, and keep their face and upper body in the picture.",
     "source": "internal",
     "source_url": null
   },
@@ -219,7 +219,7 @@
     "id": "kb_0028",
     "category": "app_usage",
     "question": "Can I upload a video file, or do I record it in the app?",
-    "answer": "You record the video inside SPARK, using your device's camera and microphone, so there is no file to prepare or upload. Your browser will ask for permission to use them. You can watch the recording and re-record it as many times as you like before you submit it.",
+    "answer": "You can do either. On the video page, record inside SPARK with your device's camera, or choose 'Upload a video'. An uploaded video can be up to 200 MB. Only your child should be in the picture.",
     "source": "internal",
     "source_url": null
   },
@@ -227,7 +227,7 @@
     "id": "kb_0029",
     "category": "app_usage",
     "question": "What should I do while recording the video?",
-    "answer": "Follow the on-screen script, which will guide you to do things like call your child's name, present a toy, and ask simple questions. Try to keep the camera pointed at your child's face, in a well-lit room, with minimal background noise, for about 3 to 5 minutes.",
+    "answer": "Play together the way you usually do. Once or twice, call your child's name while they are busy, then tap the yellow 'I called the name' button. Smile, point at things, and let your child play freely for a while. If you want ideas, turn on the optional play guide, which shows simple steps on screen.",
     "source": "internal",
     "source_url": null
   },
@@ -235,15 +235,15 @@
     "id": "kb_0030",
     "category": "app_usage",
     "question": "Can I save my progress on the questionnaire and finish it later?",
-    "answer": "Not at the moment. Your answers are saved when you finish the last question, so please try to complete the questionnaire in one sitting. If you leave partway through, you will need to start it again.",
+    "answer": "Yes. Your answers are saved in your browser as you go, so you can come back later on the same device and browser and continue.",
     "source": "internal",
     "source_url": null
   },
   {
     "id": "kb_0031",
     "category": "app_usage",
-    "question": "What does the tool analyze from my child's video?",
-    "answer": "The system analyzes multiple things from your child's video: eye contact and gaze direction, facial expressions, response time when your child's name is called, repetitive movements like hand-flapping or rocking, and how your child uses speech and sounds. SPARK looks at these only as possible signs of autism.",
+    "question": "How does the video check work? What does SPARK analyze from my child's video?",
+    "answer": "The video check looks at four things: how often your child looks towards you, whether they turn when you call their name, their facial expressions, and repetitive movements such as hand-flapping. It also listens to your child's speech and sounds. SPARK looks at these only as possible signs of autism.",
     "source": "internal",
     "source_url": null
   },
@@ -251,7 +251,7 @@
     "id": "kb_0032",
     "category": "app_usage",
     "question": "What are the possible outcome categories from the screening?",
-    "answer": "SPARK checks only for signs of autism. Your result is shown as a risk category (typical, monitor or refer) with a severity score and a referral recommendation. It is not a diagnosis.",
+    "answer": "The questionnaire result is one of three: Low Risk, Monitor or Refer, with a severity score from 0 to 100. The video result is shown separately as no concerns, some concerns or several concerns observed. SPARK checks only for signs of autism, and neither result is a diagnosis.",
     "source": "internal",
     "source_url": null
   },
@@ -259,7 +259,7 @@
     "id": "kb_0033",
     "category": "app_usage",
     "question": "What does the severity score mean in my results?",
-    "answer": "The severity score is a number from 0 to 100 based on how much the observed behaviors differ from what's typical for your child's age. It's grouped into Low (0-30), Moderate (31-70), or High (71-100). This score reflects the AI's confidence and the strength of the signals detected — not a clinical diagnosis.",
+    "answer": "The severity score is a number from 0 to 100 that shows how closely your questionnaire answers match those of children with autism in the data SPARK learned from. It is grouped into Low (0-30), Moderate (31-70) and High (71-100). It is not a diagnosis.",
     "source": "internal",
     "source_url": null
   },
@@ -267,7 +267,7 @@
     "id": "kb_0034",
     "category": "app_usage",
     "question": "What do the color codes in my results mean?",
-    "answer": "Green means typical development (no concerns), yellow means continue monitoring at home (watch for changes), orange means moderate concern (consider consulting a doctor), and red means high concern (recommended to consult a doctor). These colors make the results easy to understand at a glance.",
+    "answer": "Green means low risk or no concerns observed. Yellow means monitor, or some concerns observed. Red means refer, or several concerns observed, so it is best to talk to a doctor.",
     "source": "internal",
     "source_url": null
   },
@@ -275,15 +275,15 @@
     "id": "kb_0035",
     "category": "app_usage",
     "question": "How does the tool explain its results?",
-    "answer": "Along with the risk category, you'll see the top three factors that most influenced the result, each with a simple plain-language explanation. For example, it might note how much eye contact was observed compared to typical development. You'll also see a confidence score showing how certain the system is about its prediction.",
+    "answer": "With the questionnaire result, you'll see the three answers that influenced it most, a score for each area (social interaction, communication, and play and behavior), and how confident the model is. The video result shows what was observed, such as how often your child looked towards you and turned to their name.",
     "source": "internal",
     "source_url": null
   },
   {
     "id": "kb_0036",
     "category": "app_usage",
-    "question": "What kind of exercises will I get after my results?",
-    "answer": "Based on your child's result, you'll get a short list of simple home activities, such as social engagement games. Each one includes simple steps and a suggested daily time, usually 5-10 minutes.",
+    "question": "Will I get exercises or activities to do after my results?",
+    "answer": "SPARK does not give a personal exercise plan at the moment. I can suggest simple play ideas for your child's age, such as pretend play, songs with actions, and naming things together.",
     "source": "internal",
     "source_url": null
   },
@@ -291,7 +291,7 @@
     "id": "kb_0037",
     "category": "app_usage",
     "question": "Can I download my results as a report?",
-    "answer": "Yes! You can download a PDF report containing your results, the explanation of contributing factors, the referral recommendation, and your exercise plan. The report also includes the date of screening and a disclaimer that this is a screening tool, not a diagnosis.",
+    "answer": "There is no PDF download at the moment. You can open your results in SPARK and show them to your child's doctor, or take a screenshot.",
     "source": "internal",
     "source_url": null
   },
@@ -307,15 +307,15 @@
     "id": "kb_0039",
     "category": "app_usage",
     "question": "How will my data be used? Is my child's video or recording stored, shared, private or deleted?",
-    "answer": "Your child's video and your questionnaire answers are used only for that screening session, to analyze it and produce the result. They are not kept after the session. Only the screening reports are saved, in your child's profile, so you can compare results and track progress over time.",
+    "answer": "Your child's video is analyzed and then deleted straight away. It is not stored. Your results are kept in your child's screening history, in the browser on the device you used, so you can look back at them later.",
     "source": "internal",
     "source_url": null
   },
   {
     "id": "kb_0040",
     "category": "app_usage",
-    "question": "What age range is this tool designed for?",
-    "answer": "This tool is intended for children between 12 and 72 months old (1 to 6 years), since most standardized screening measures are designed and validated for this age range.",
+    "question": "What age range is SPARK for? How old should my child be?",
+    "answer": "SPARK is for children aged 12 to 36 months (1 to 3 years). The questionnaire works best at 18 to 24 months, because that is the age of the children it learned from.",
     "source": "internal",
     "source_url": null
   },
@@ -347,7 +347,7 @@
     "id": "kb_0044",
     "category": "app_usage",
     "question": "What if the video quality is poor — will that affect my results?",
-    "answer": "Yes, results depend on video quality. Low lighting, a poor camera angle, low resolution, or background noise can all affect how accurately the system can analyze your child's behavior and speech. Following the recording tips (good lighting, minimal noise, clear view of your child's face) helps improve accuracy.",
+    "answer": "Yes, results depend on video quality. Poor light, a bad angle, being too far away, or noise can affect them. If SPARK can't see a young child clearly, it will tell you that the video can't be used and ask you to record again.",
     "source": "internal",
     "source_url": null
   },
@@ -362,8 +362,8 @@
   {
     "id": "kb_0046",
     "category": "app_usage",
-    "question": "What should I do after getting a 'Refer' or high-risk result?",
-    "answer": "A 'Refer' or high-risk result means the tool recommends consulting your child's doctor or a developmental specialist for a proper evaluation. Remember: this app is a screening aid only, so a high-risk result is not a diagnosis, but it's a signal worth following up on with a qualified professional.",
+    "question": "What does 'Refer' mean, and what should I do after a Refer or high-risk result?",
+    "answer": "A 'Refer' result means it is a good idea to see your child's doctor or a developmental specialist for a full assessment. It is not a diagnosis. Take your questionnaire and video results with you.",
     "source": "internal",
     "source_url": null
   },
@@ -371,7 +371,7 @@
     "id": "kb_0047",
     "category": "app_usage",
     "question": "Can I track my child's progress over multiple screenings?",
-    "answer": "Yes! You can create a profile for your child and SPARK keeps up to five previous screening reports. When you complete a new screening, the system compares it with the last one and shows whether things have improved, stayed the same, or declined, along with a plain-language summary of what changed.",
+    "answer": "Yes. You can repeat the screening, and SPARK lists your child's previous results with their dates and scores so you can compare them. They are saved in the browser you used, so use the same device each time.",
     "source": "internal",
     "source_url": null
   },
@@ -395,7 +395,7 @@
     "id": "kb_0050",
     "category": "app_usage",
     "question": "What happens after I complete the screening?",
-    "answer": "After you complete the screening, you'll receive a comprehensive results page showing: the risk category (typical, monitor, or refer), a severity score, the top 3 contributing factors with explanations, a referral recommendation, personalized exercise suggestions, and the option to download a PDF report.",
+    "answer": "The questionnaire result appears as soon as you answer the last question. It shows your category (Low Risk, Monitor or Refer), a severity score, the three answers that influenced it most, and what to do next. The video observations appear after the video has been analyzed.",
     "source": "internal",
     "source_url": null
   },
@@ -411,7 +411,7 @@
     "id": "kb_0052",
     "category": "app_usage",
     "question": "How accurate is this screening tool?",
-    "answer": "The tool uses AI to detect possible signs of autism. The system was trained on publicly available datasets and aims for over 80% precision when compared to standard clinical screening tools. However, it's not 100% accurate and should be used as a screening aid, not a replacement for professional evaluation.",
+    "answer": "In testing on 252 children aged 18 to 24 months, the questionnaire model gave the right answer about 86% of the time. That means it can be wrong, and it may be less certain at other ages. The video observations also depend on the recording. Use SPARK as a first step, not in place of a professional evaluation.",
     "source": "internal",
     "source_url": null
   },
@@ -419,7 +419,7 @@
     "id": "kb_0053",
     "category": "app_usage",
     "question": "How do I get started with SPARK?",
-    "answer": "Create an account or sign in, add your child on the dashboard, and open their screening. You can start with either the 10-question questionnaire or the video activity.",
+    "answer": "Create an account or sign in, add your child on the dashboard, and choose 'Start screening' to begin the 10-question questionnaire. After that, you can record or upload a short play video.",
     "source": "internal",
     "source_url": null
   },
@@ -435,7 +435,7 @@
     "id": "kb_0055",
     "category": "app_usage",
     "question": "How long does it take to get results?",
-    "answer": "After you have completed both the questionnaire and the video activity, the analysis typically takes 1-2 minutes. It may vary with the video length and how busy the system is.",
+    "answer": "The questionnaire result appears within seconds. The video takes longer: on a laptop, about 2 to 3 times the length of the video. Keep the page open while it is being analyzed.",
     "source": "internal",
     "source_url": null
   },
@@ -715,7 +715,7 @@
     "id": "kb_0090",
     "category": "app_usage",
     "question": "I'm not comfortable uploading or recording a video of my child. Do I have to?",
-    "answer": "That is completely understandable, and it is your choice. SPARK needs both the questionnaire and the video activity to show screening results. The video is used only for that screening session and is not kept afterwards. Only the report is saved in your child's profile. If you would still rather not record, you can talk to your child's doctor about a developmental screening instead.",
+    "answer": "That is completely understandable, and it is your choice. You can do the questionnaire on its own and still get a result. If you do use a video, it is analyzed and then deleted straight away, and it is not stored. You can also talk to your child's doctor about a developmental screening instead.",
     "source": "internal",
     "source_url": null
   },
@@ -723,7 +723,7 @@
     "id": "kb_0091",
     "category": "app_usage",
     "question": "I'm having trouble understanding SPARK, or something isn't working. Can you help?",
-    "answer": "If you're having trouble using this app, there is often a simple fix. If the camera doesn't start, allow the browser to use your camera and microphone, then reload the page. If the results button is missing, check that both the questionnaire and the video activity show as completed. If you can't sign in, check whether you need to confirm your email address.",
+    "answer": "If you're having trouble using this app, there is often a simple fix. If the camera doesn't start, allow the browser to use your camera and microphone, or upload a video instead. If your child can't be added, check that they are between 12 and 36 months old. If you can't sign in, check your inbox for a message to confirm your email address.",
     "source": "internal",
     "source_url": null
   },
@@ -731,7 +731,7 @@
     "id": "kb_0092",
     "category": "app_usage",
     "question": "Can SPARK check my child for a speech delay, cognitive delay or learning problem?",
-    "answer": "No. SPARK checks only for signs of autism, so its result cannot tell you whether your child has a speech, cognitive or learning delay. For those concerns, ask your child's doctor for a developmental screening.",
+    "answer": "No. SPARK checks only for signs of autism. The video check does describe your child's speech and sounds, but that is an observation from one short recording and cannot tell you whether your child has a speech, cognitive or learning delay. For those concerns, ask your child's doctor for a developmental screening.",
     "source": "internal",
     "source_url": null
   },
@@ -796,6 +796,22 @@
     "category": "about_spark",
     "question": "Can I add more than one child to SPARK?",
     "answer": "Yes. You can add each of your children from the dashboard, and each child has their own profile and screening.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0101",
+    "category": "app_usage",
+    "question": "What does 'Monitor' mean in my result?",
+    "answer": "Monitor means your answers showed some signs, but not enough for a clear result (a severity score from 31 to 70). It does not mean your child has autism. Keep watching your child's development at home and repeat the screening in 2 to 3 months, or talk to a doctor sooner if you are worried.",
+    "source": "internal",
+    "source_url": null
+  },
+  {
+    "id": "kb_0102",
+    "category": "app_usage",
+    "question": "What does 'Low Risk' mean? Does it mean my child doesn't have autism?",
+    "answer": "Low Risk means your answers showed few signs of autism (a severity score from 0 to 30). It can't rule autism out completely, so keep going to routine check-ups, and talk to your child's doctor if something still worries you.",
     "source": "internal",
     "source_url": null
   }

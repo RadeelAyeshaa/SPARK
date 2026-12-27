@@ -6,11 +6,9 @@ import Signup from "./pages/auth/Signup";
 import Dashboard from "./pages/dashboard/Dashboard";
 import AddChild from "./pages/children/AddChild";
 
-import Screening from "./pages/screening/Screening";
 import Questionnaire from "./pages/screening/Questionnaire";
-import VideoIntro from "./pages/screening/VideoIntro";
-import VideoScript from "./pages/screening/VideoScript";
-import VideoRecording from "./pages/screening/VideoRecording";
+import ModelLab from "./pages/screening/ModelLab";
+import VideoScreening from "./pages/screening/VideoScreening";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AppLayout from "./components/layout/AppLayout";
@@ -52,9 +50,11 @@ function App() {
             element={<AddChild />}
           />
 
+          {/* Screening.jsx was an old copy of the questionnaire with no model call,
+              so this route now opens the real (model-connected) questionnaire. */}
           <Route
             path="/screening/:childId"
-            element={<Screening />}
+            element={<Questionnaire />}
           />
 
           <Route
@@ -62,19 +62,16 @@ function App() {
             element={<Questionnaire />}
           />
 
+          {/* Module 7: guided video recording + analysis */}
           <Route
             path="/screening/:childId/video-intro"
-            element={<VideoIntro />}
+            element={<VideoScreening />}
           />
 
+          {/* Testing tool: run many answer sets through the model side by side */}
           <Route
-            path="/screening/:childId/video-script"
-            element={<VideoScript />}
-          />
-
-          <Route
-            path="/screening/:childId/video-recording"
-            element={<VideoRecording />}
+            path="/model-lab"
+            element={<ModelLab />}
           />
 
         </Route>

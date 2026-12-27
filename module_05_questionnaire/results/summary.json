@@ -1,0 +1,73 @@
+{
+  "rows": 252,
+  "columns": 36,
+  "fixed_entry_errors": 1,
+  "missing_values_in_features": 0,
+  "class_counts": {
+    "ASD": 135,
+    "control": 117
+  },
+  "age_months_range": [
+    18,
+    24
+  ],
+  "features": [
+    "qchat1recode",
+    "qchat2recode",
+    "qchat5recode",
+    "qchat6recode",
+    "qchat9recode",
+    "qchat10recode",
+    "qchat15recode",
+    "qchat17recode",
+    "qchat19recode",
+    "qchat25recode"
+  ],
+  "cv": "nested: outer 5-fold x 5 repeats, inner 5-fold grid search",
+  "highest_auc_model": "SVM_RBF",
+  "selected_model": "LogisticRegression",
+  "selected_best_params": {
+    "clf__C": 0.1
+  },
+  "final_tuning_metric": "neg_log_loss",
+  "risk_bands_out_of_fold": {
+    "Low": {
+      "ASD": 8,
+      "control": 86
+    },
+    "Moderate": {
+      "ASD": 32,
+      "control": 24
+    },
+    "High": {
+      "ASD": 95,
+      "control": 7
+    }
+  },
+  "final_oof_metrics_threshold_0.5": {
+    "accuracy": 0.857,
+    "precision": 0.878,
+    "sensitivity": 0.852,
+    "specificity": 0.863,
+    "roc_auc": 0.934,
+    "brier_score": 0.102,
+    "confusion_matrix": {
+      "TN": 101,
+      "FP": 16,
+      "FN": 20,
+      "TP": 115
+    }
+  },
+  "weights": {
+    "qchat1recode": 0.38,
+    "qchat2recode": 0.554,
+    "qchat5recode": 0.558,
+    "qchat6recode": 0.501,
+    "qchat9recode": 0.276,
+    "qchat10recode": 0.184,
+    "qchat15recode": 0.413,
+    "qchat17recode": 0.202,
+    "qchat19recode": 0.263,
+    "qchat25recode": 0.312
+  }
+}

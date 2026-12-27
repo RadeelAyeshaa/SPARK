@@ -1,0 +1,245 @@
+{
+  "windows": 10783,
+  "videos": 87,
+  "class_counts": {
+    "none": 7463,
+    "armflapping": 1097,
+    "headbanging": 692,
+    "spinning": 1531
+  },
+  "feature_set": "pose",
+  "n_features": 95,
+  "cv": "5-fold StratifiedGroupKFold by video, inner 3-fold grid search",
+  "results": {
+    "LogisticRegression": {
+      "macro_f1": 0.435,
+      "accuracy": 0.524,
+      "balanced_accuracy": 0.527,
+      "macro_auc": 0.752,
+      "macro_f1_sd": 0.028,
+      "p_vs_best": 0.039
+    },
+    "RandomForest": {
+      "macro_f1": 0.492,
+      "accuracy": 0.711,
+      "balanced_accuracy": 0.505,
+      "macro_auc": 0.787,
+      "macro_f1_sd": 0.041,
+      "p_vs_best": null
+    },
+    "SVM_RBF": {
+      "macro_f1": 0.442,
+      "accuracy": 0.726,
+      "balanced_accuracy": 0.428,
+      "macro_auc": 0.764,
+      "macro_f1_sd": 0.068,
+      "p_vs_best": 0.186
+    },
+    "XGBoost": {
+      "macro_f1": 0.483,
+      "accuracy": 0.619,
+      "balanced_accuracy": 0.544,
+      "macro_auc": 0.781,
+      "macro_f1_sd": 0.036,
+      "p_vs_best": 0.458
+    },
+    "CNN_1D": {
+      "macro_f1": 0.434,
+      "accuracy": 0.651,
+      "balanced_accuracy": 0.446,
+      "macro_auc": 0.723,
+      "macro_f1_sd": 0.062,
+      "p_vs_best": 0.123
+    }
+  },
+  "highest_macro_f1": "RandomForest",
+  "selected_model": "RandomForest",
+  "clip_level": {
+    "segments": 141,
+    "accuracy": 0.8014184397163121,
+    "macro_f1": 0.7519388516032812,
+    "detected_percent": 79.43262411347519,
+    "confusion_matrix": [
+      [
+        65,
+        3,
+        6
+      ],
+      [
+        8,
+        14,
+        7
+      ],
+      [
+        2,
+        2,
+        34
+      ]
+    ],
+    "labels": [
+      "armflapping",
+      "headbanging",
+      "spinning"
+    ]
+  },
+  "ablation": {},
+  "per_class_out_of_fold": {
+    "none": {
+      "precision": 0.8,
+      "recall": 0.818,
+      "f1-score": 0.809,
+      "support": 7463.0
+    },
+    "armflapping": {
+      "precision": 0.4,
+      "recall": 0.348,
+      "f1-score": 0.372,
+      "support": 1097.0
+    },
+    "headbanging": {
+      "precision": 0.22,
+      "recall": 0.137,
+      "f1-score": 0.169,
+      "support": 692.0
+    },
+    "spinning": {
+      "precision": 0.611,
+      "recall": 0.703,
+      "f1-score": 0.654,
+      "support": 1531.0
+    },
+    "accuracy": 0.71,
+    "macro avg": {
+      "precision": 0.508,
+      "recall": 0.502,
+      "f1-score": 0.501,
+      "support": 10783.0
+    },
+    "weighted avg": {
+      "precision": 0.695,
+      "recall": 0.71,
+      "f1-score": 0.701,
+      "support": 10783.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "none",
+      "armflapping",
+      "headbanging",
+      "spinning"
+    ],
+    "matrix": [
+      [
+        6106,
+        552,
+        282,
+        523
+      ],
+      [
+        658,
+        382,
+        8,
+        49
+      ],
+      [
+        468,
+        17,
+        95,
+        112
+      ],
+      [
+        404,
+        4,
+        47,
+        1076
+      ]
+    ]
+  },
+  "best_params_per_fold": {
+    "LogisticRegression": [
+      {
+        "clf__C": "0.03"
+      },
+      {
+        "clf__C": "0.03"
+      },
+      {
+        "clf__C": "0.03"
+      },
+      {
+        "clf__C": "0.03"
+      },
+      {
+        "clf__C": "0.03"
+      }
+    ],
+    "RandomForest": [
+      {
+        "max_depth": "10",
+        "min_samples_leaf": "5"
+      },
+      {
+        "max_depth": "10",
+        "min_samples_leaf": "5"
+      },
+      {
+        "max_depth": "10",
+        "min_samples_leaf": "5"
+      },
+      {
+        "max_depth": "10",
+        "min_samples_leaf": "5"
+      },
+      {
+        "max_depth": "10",
+        "min_samples_leaf": "5"
+      }
+    ],
+    "SVM_RBF": [
+      {
+        "clf__C": "1",
+        "clf__gamma": "0.01"
+      },
+      {
+        "clf__C": "1",
+        "clf__gamma": "scale"
+      },
+      {
+        "clf__C": "1",
+        "clf__gamma": "0.01"
+      },
+      {
+        "clf__C": "1",
+        "clf__gamma": "scale"
+      },
+      {
+        "clf__C": "1",
+        "clf__gamma": "0.01"
+      }
+    ],
+    "XGBoost": [
+      {
+        "learning_rate": "0.05",
+        "max_depth": "3"
+      },
+      {
+        "learning_rate": "0.05",
+        "max_depth": "3"
+      },
+      {
+        "learning_rate": "0.05",
+        "max_depth": "3"
+      },
+      {
+        "learning_rate": "0.05",
+        "max_depth": "3"
+      },
+      {
+        "learning_rate": "0.05",
+        "max_depth": "3"
+      }
+    ],
+    "CNN_1D": []
+  }
+}

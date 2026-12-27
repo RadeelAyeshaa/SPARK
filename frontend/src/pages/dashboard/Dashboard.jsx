@@ -1,382 +1,194 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  ArrowRight,
-  LogOut,
-  Plus,
-  UserRound,
-  CalendarDays,
-  Loader2,
-} from "lucide-react";
+import { ClipboardList, Plus, Video } from "lucide-react";
 
 import { supabase } from "../../services/supabaseClient";
+import { getScreeningHistory } from "../../services/questionService";
+import { getVideoHistory } from "../../services/videoService";
+import { calculateAgeInMonths } from "../../utilis/ageUtils";
+import { Badge, Button, Card, DISPLAY, Loading, Notice, PageHeader } from "../../components/ui";
 
+const AVATAR_COLOURS = ["bg-coral", "bg-marigold", "bg-mint", "bg-sky"];
+
+const STEPS = [
+  { n: "1", title: "Questionnaire", text: "10 short questions about everyday behaviour. About 5 minutes." },
+  { n: "2", title: "Play video", text: "Record 2–3 minutes of play while the app guides you step by step." },
+  { n: "3", title: "Results", text: "A clear summary you can take to your child's doctor." },
+];
+
+const formatDate = (date) =>
+  new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+function ChildCard({ child, index }) {
+  const navigate = useNavigate();
+  const months = calculateAgeInMonths(child.date_of_birth);
+  const lastQuestionnaire = getScreeningHistory(child.child_id)[0];
+  const lastVideo = getVideoHistory(child.child_id)[0];
+
+  return (
+    <Card className="flex flex-col !p-6">
+      <div className="flex items-center gap-4">
+        <div
+          className={`flex h-12 w-12 shrink-0 -rotate-3 items-center justify-center rounded-lg border-2 border-ink ${
+            AVATAR_COLOURS[index % AVATAR_COLOURS.length]
+          } ${DISPLAY} text-xl font-extrabold text-ink`}
+        >
+          {child.name?.[0]?.toUpperCase() || "?"}
+        </div>
+        <div className="min-w-0">
+          <h3 className={`${DISPLAY} truncate text-xl font-bold text-ink`}>{child.name}</h3>
+          <p className="text-sm text-muted">
+            {months} months · born {formatDate(child.date_of_birth)}
+          </p>
+        </div>
+      </div>
+
+      <dl className="mt-5 divide-y-2 divide-line rounded-lg border-2 border-line text-sm">
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+          <dt className="flex items-center gap-2 text-muted">
+            <ClipboardList size={15} /> Questionnaire
+          </dt>
+          <dd>
+            {lastQuestionnaire ? (
+              <Badge color={lastQuestionnaire.result.color}>{lastQuestionnaire.result.category}</Badge>
+            ) : (
+              <span className="text-muted">Not done yet</span>
+            )}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+          <dt className="flex items-center gap-2 text-muted">
+            <Video size={15} /> Play video
+          </dt>
+          <dd>
+            {lastVideo ? (
+              <Badge color={lastVideo.result.summary.color}>{lastVideo.result.summary.level}</Badge>
+            ) : (
+              <span className="text-muted">Not done yet</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+
+      <div className="mt-5 grid grid-cols-2 gap-2">
+        <Button onClick={() => navigate(`/screening/${child.child_id}`)}>
+          {lastQuestionnaire ? "Questionnaire" : "Start screening"}
+        </Button>
+        <Button variant="secondary" onClick={() => navigate(`/screening/${child.child_id}/video-intro`)}>
+          Play video
+        </Button>
+      </div>
+    </Card>
+  );
+}
 
 function Dashboard() {
-
   const navigate = useNavigate();
-
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-
-  // --------------------------------
-  // Fetch current user's children
-  // --------------------------------
-
   useEffect(() => {
-
     const fetchChildren = async () => {
-
       setLoading(true);
       setError("");
-
       try {
-
         const {
           data: { user },
           error: userError,
         } = await supabase.auth.getUser();
-
-        if (userError) {
-          throw userError;
-        }
-
+        if (userError) throw userError;
         if (!user) {
           navigate("/");
           return;
         }
 
-
-        const {
-          data,
-          error: childrenError,
-        } = await supabase
+        const { data, error: childrenError } = await supabase
           .from("children")
           .select("*")
           .eq("user_id", user.id)
-          .order("date_of_birth", {
-            ascending: false,
-          });
-
-
-        if (childrenError) {
-          throw childrenError;
-        }
-
+          .order("date_of_birth", { ascending: false });
+        if (childrenError) throw childrenError;
 
         setChildren(data || []);
-
       } catch (err) {
-
         setError(err.message);
-
       } finally {
-
         setLoading(false);
-
       }
-
     };
 
-
     fetchChildren();
-
   }, [navigate]);
 
-
-
-
-  // --------------------------------
-  // Calculate age
-  // --------------------------------
-
-  const calculateAge = (dob) => {
-
-    const birthDate = new Date(dob);
-    const today = new Date();
-
-    let age =
-      today.getFullYear() -
-      birthDate.getFullYear();
-
-    const monthDifference =
-      today.getMonth() -
-      birthDate.getMonth();
-
-    if (
-      monthDifference < 0 ||
-      (
-        monthDifference === 0 &&
-        today.getDate() < birthDate.getDate()
-      )
-    ) {
-      age--;
-    }
-
-    return age;
-
-  };
-
-
-  // --------------------------------
-  // Format date
-  // --------------------------------
-
-  const formatDate = (date) => {
-
-    return new Date(date).toLocaleDateString(
-      "en-US",
-      {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      }
-    );
-
-  };
-
-
   return (
+    <section className="mx-auto max-w-6xl px-5 py-10 lg:px-8 lg:py-14">
+      <PageHeader
+        eyebrow="Dashboard"
+        title="Your children"
+        description="Pick a child to continue their screening, or add a new profile."
+        action={
+          <Button onClick={() => navigate("/children/add")}>
+            <Plus size={17} /> Add child
+          </Button>
+        }
+      />
 
-    <main className="min-h-screen bg-[#FFFDF7]">
+      {loading && <Loading label="Loading child profiles..." />}
 
-      
+      {!loading && error && <Notice>{error}</Notice>}
 
-
-      {/* CONTENT */}
-
-      <section className="mx-auto max-w-6xl px-6 py-12 lg:px-10">
-
-
-        {/* WELCOME */}
-
-        <div className="mb-10">
-
-          <p className="mb-2 text-sm font-bold text-[#6E9BE5]">
-            Your SPARK dashboard
-          </p>
-
-          <h2 className="font-[Poppins] text-4xl font-bold text-[#243B67]">
-            Welcome back.
-          </h2>
-
-          <p className="mt-3 max-w-xl text-base leading-7 text-[#71809A]">
-            Manage your child's profile and continue their
-            developmental screening journey.
-          </p>
-
+      {!loading && !error && children.length > 0 && (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {children.map((child, i) => (
+            <ChildCard key={child.child_id} child={child} index={i} />
+          ))}
         </div>
+      )}
 
-
-        {/* CHILD SECTION */}
-
-        <div className="rounded-[30px] border border-[#EDF1F6] bg-white p-7 shadow-[0_20px_60px_rgba(55,80,120,0.07)] lg:p-9">
-
-
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-
-            <div>
-
-              <h3 className="font-[Poppins] text-xl font-bold text-[#243B67]">
-                Your children
-              </h3>
-
-              <p className="mt-1 text-sm text-[#8190A7]">
-                {children.length > 0
-                  ? "Select a child to continue their screening journey."
-                  : "Add a child to begin a screening."
-                }
-              </p>
-
-            </div>
-
-
-            <button
-              onClick={() => navigate("/children/add")}
-              className="flex items-center justify-center gap-2 rounded-full bg-[#4E8DE3] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(78,141,227,0.20)] transition hover:bg-[#397CCF]"
-            >
-
-              <Plus size={18} />
-
-              Add child
-
-            </button>
-
-          </div>
-
-
-          {/* LOADING */}
-
-          {loading && (
-
-            <div className="flex flex-col items-center justify-center py-16">
-
-              <Loader2
-                size={28}
-                className="animate-spin text-[#6E9BE5]"
+      {!loading && !error && children.length === 0 && (
+        <Card className="flex flex-col items-center py-14 text-center">
+          <div className="flex gap-1.5">
+            {AVATAR_COLOURS.map((c, i) => (
+              <span
+                key={c}
+                className={`h-8 w-8 rounded-md border-2 border-ink ${c}`}
+                style={{ transform: `rotate(${[-6, 4, -3, 6][i]}deg)` }}
               />
+            ))}
+          </div>
+          <h2 className={`${DISPLAY} mt-6 text-2xl font-bold text-ink`}>No child profiles yet</h2>
+          <p className="mt-2 max-w-md text-sm leading-6 text-muted">
+            Add your child's name and date of birth to start. SPARK is made for children aged 12 to 36
+            months.
+          </p>
+          <Button className="mt-6" onClick={() => navigate("/children/add")}>
+            <Plus size={17} /> Add your first child
+          </Button>
+        </Card>
+      )}
 
-              <p className="mt-4 text-sm text-[#8190A7]">
-                Loading child profiles...
-              </p>
-
-            </div>
-
-          )}
-
-
-          {/* ERROR */}
-
-          {!loading && error && (
-
-            <div className="mt-8 rounded-[24px] bg-[#FFF1F1] px-6 py-8 text-center">
-
-              <p className="text-sm font-medium text-red-500">
-                {error}
-              </p>
-
-            </div>
-
-          )}
-
-
-          {/* CHILDREN */}
-
-          {!loading && !error && children.length > 0 && (
-
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-
-              {children.map((child) => (
-
-                <div
-                  key={child.child_id}
-                  className="group rounded-[24px] border border-[#E8EEF5] bg-[#FAFCFF] p-6 transition hover:-translate-y-1 hover:border-[#CFE0F3] hover:shadow-[0_15px_35px_rgba(55,80,120,0.08)]"
-                >
-
-                  <div className="flex items-start justify-between">
-
-                    <div className="flex items-center gap-4">
-
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF3FC]">
-
-                        <UserRound
-                          size={25}
-                          strokeWidth={1.8}
-                          className="text-[#6E9BE5]"
-                        />
-
-                      </div>
-
-
-                      <div>
-
-                        <h4 className="font-[Poppins] text-lg font-bold text-[#344C72]">
-                          {child.name}
-                        </h4>
-
-                        <p className="text-sm text-[#8190A7]">
-                          Age {calculateAge(child.date_of_birth)}
-                        </p>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-
-                  <div className="mt-6 flex items-center gap-2 text-xs text-[#8190A7]">
-
-                    <CalendarDays size={15} />
-
-                    Born {formatDate(child.date_of_birth)}
-
-                  </div>
-
-
-                  <button
-                    onClick={() =>
-                     navigate(`/screening/${child.child_id}`)
-                    }
-                    className="mt-6 flex items-center gap-2 text-sm font-bold text-[#568FE0] transition hover:text-[#397CCF]"
+      {/* How it works */}
+      <div className="mt-14">
+        <h2 className={`${DISPLAY} text-xl font-bold text-ink`}>How a screening works</h2>
+        <ol className="mt-5 grid gap-4 md:grid-cols-3">
+          {STEPS.map((s) => (
+            <li key={s.n} className="flex gap-4 rounded-xl border-2 border-line bg-surface p-5">
+              <span
+                className={`${DISPLAY} flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-lg font-bold text-white`}
               >
-                    Start screening
-
-                    <ArrowRight
-                      size={17}
-                      className="transition group-hover:translate-x-1"
-                    />
-                  </button>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          )}
-
-     
-
-          {/* EMPTY STATE */}
-
-          {!loading && !error && children.length === 0 && (
-
-            <div className="mt-8 rounded-[24px] bg-[#F8FBFE] px-6 py-12 text-center">
-
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF3FC]">
-
-                <UserRound
-                  size={28}
-                  strokeWidth={1.8}
-                  className="text-[#6E9BE5]"
-                />
-
+                {s.n}
+              </span>
+              <div>
+                <h3 className="font-semibold text-ink">{s.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-muted">{s.text}</p>
               </div>
-
-
-              <h4 className="mt-5 font-[Poppins] text-lg font-bold text-[#344C72]">
-                No child profiles yet
-              </h4>
-
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#8190A7]">
-                Add your child's information to create their
-                SPARK profile and begin the screening process.
-              </p>
-
-
-              <button
-                onClick={() => navigate("/children/add")}
-                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#568FE0] hover:text-[#397CCF]"
-              >
-
-                Add a child
-
-                <ArrowRight size={17} />
-
-              </button>
-
-            </div>
-
-          )}
-
-        </div>
-
-
-        {/* FOOTER */}
-
-        <footer className="mt-10 text-center text-xs font-medium text-[#98A4B5]">
-          SPARK · Screening Program for Autism Risk in Kids
-        </footer>
-
-      </section>
-
-    </main>
-
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
-
 }
 
 export default Dashboard;

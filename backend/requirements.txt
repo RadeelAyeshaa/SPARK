@@ -1,5 +1,26 @@
 fastapi
 uvicorn
+pydantic
+numpy
+pandas
+scikit-learn==1.9.1
+joblib
+pyreadstat
+# video module (module_07_video + backend/video)
+ultralytics
+torch
+opencv-python
+h5py
+python-multipart
+transformers   # VideoMAE repetitive-movement model (v3)
+# training only (module_05_questionnaire/train_qchat.py)
+xgboost
+matplotlib
+scipy
+# optional: only needed if you switch to a tree model (Random Forest / XGBoost)
+# shap
+yt-dlp   # downloading the SSBD videos (module_07_video/prepare_ssbd.py)
+# chatbot module (module_10_ai_chatbot)
 python-dotenv
 groq>=1.0
 faiss-cpu
