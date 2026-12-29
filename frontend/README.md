@@ -1,16 +1,34 @@
-# React + Vite
+# SPARK website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React website that parents use. It talks to the FastAPI backend and to Supabase.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Copy `.env.example` to `.env` and add your Supabase URL and anon key.
+2. Start the backend first (see the [main README](../README.md#getting-started)).
+3. From this folder:
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open http://localhost:5173. The backend accepts requests from port 5173 only.
 
-## Expanding the ESLint configuration
+## Commands
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the website for development |
+| `npm run build` | Build the final version into `dist/` |
+| `npm run preview` | Preview the built version |
+| `npm run lint` | Check the code style |
+
+## Folders
+
+| Folder | Contents |
+| --- | --- |
+| `src/pages` | Sign-in, dashboard, questionnaire, video and results pages |
+| `src/components` | Shared parts, such as the header and chatbot |
+| `src/services` | Calls to the backend and Supabase |
+| `src/styles` | SPARK's colours and fonts |

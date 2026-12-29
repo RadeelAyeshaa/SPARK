@@ -114,7 +114,7 @@ brightness/contrast. Same grouped 5-fold CV and the same labelling rules as v1/v
 numbers are directly comparable. Outputs: `summary_videomae.json`,
 `confusion_matrix_videomae.png`, `versions_comparison.png`.
 
-> v3 results: fill in from `summary_videomae.json`.
+The v3 results are saved with the model in `summary_videomae.json` (see *Running v3* below).
 
 ### Evaluation
 * **5-fold StratifiedGroupKFold grouped by video:** all windows of one video are either in
@@ -142,12 +142,24 @@ numbers are directly comparable. Outputs: `summary_videomae.json`,
 
 Per class (RF, out-of-fold): none F1 0.74, arm flapping 0.31, head banging 0.20, spinning 0.64.
 
-> Version 2 (fusion) results: fill in from `results/summary.json` after training.
+**Latest results (pose only, SSBD + SSBD+, 87 videos, 10,783 windows, same grouped 5-fold CV):**
+
+| Model | Macro-F1 | Accuracy | Macro AUC |
+|---|---|---|---|
+| **Random Forest (selected)** | **0.49 ± 0.04** | 0.71 | 0.79 |
+| XGBoost | 0.48 ± 0.04 | 0.62 | 0.78 |
+| SVM (RBF) | 0.44 ± 0.07 | 0.73 | 0.76 |
+| Logistic Regression | 0.44 ± 0.03 | 0.52 | 0.75 |
+| 1-D CNN | 0.43 ± 0.06 | 0.65 | 0.72 |
+
+Per class (RF, out-of-fold): none F1 0.81, arm flapping 0.37, head banging 0.17, spinning 0.65.
+Clip level: the right movement was named in 80.1 % of 141 labelled clips (macro-F1 0.75).
+Source: `results/summary.json`.
 
 ## 4. How to run
 
 ```bash
-pip install -r backend/requirements.txt
+pip install -r backend/requirements-training.txt
 
 # 1) get the SSBD annotation files (XML) from the dataset page:
 #    https://rolandgoecke.net/research/datasets/ssbd/   -> unzip, note the "Annotations" folder
@@ -211,7 +223,7 @@ python module_07_video/make_colab_bundle.py      # -> module_07_video/ssbd_colab
 the time the result is *Video not clear enough – please record again*. **These thresholds are
 screening heuristics, not validated clinical cut-offs.**
 
-## 6. Limitations (say these in the presentation)
+## 6. Limitations
 
 * No public dataset of toddler home videos with diagnoses exists, so the **combined video result
   cannot be validated** against diagnoses; only the stimming classifier is evaluated (on SSBD).

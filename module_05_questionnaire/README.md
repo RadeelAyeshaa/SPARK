@@ -192,7 +192,7 @@ Q17 first words 0.20 · Q10 gaze following 0.18
   reassuring answers. Each answer's contribution is its exact linear SHAP value:
   `weight × (answer − average answer) / SD` (in log-odds).
 
-## 9. Limitations (say these in the presentation)
+## 9. Limitations
 
 * Small sample (252) from one country; needs external validation on other populations.
 * Children were 18–24 months old; the app allows 12–36, so results outside that range are less certain
@@ -205,6 +205,7 @@ Q17 first words 0.20 · Q10 gaze following 0.18
 ## 10. How to reproduce
 
 ```bash
+pip install -r backend/requirements-training.txt
 # train + evaluate (~6 min); writes everything to results/
 python module_05_questionnaire/train_qchat.py module_05_questionnaire/data/QCHAT_dataset.sav module_05_questionnaire/results
 python module_05_questionnaire/make_questions.py module_05_questionnaire/results

@@ -1,27 +1,35 @@
+# SPARK backend. Install with:  pip install -r requirements.txt
+# Python 3.11 or newer
+
+# --- API server ---
 fastapi
 uvicorn
 pydantic
+python-multipart        # file uploads
+python-dotenv           # reads backend/.env
+
+# --- Questionnaire risk model (backend/questionnaire) ---
 numpy
 pandas
-scikit-learn==1.9.1
 joblib
-pyreadstat
-# video module (module_07_video + backend/video)
-ultralytics
+scikit-learn==1.9.1     # keep this version: the saved model was made with it
+
+# --- Video analysis (backend/video) ---
+ultralytics             # YOLO11 pose
 torch
 opencv-python
-h5py
-python-multipart
-transformers   # VideoMAE repetitive-movement model (v3)
-# training only (module_05_questionnaire/train_qchat.py)
-xgboost
-matplotlib
-scipy
-# optional: only needed if you switch to a tree model (Random Forest / XGBoost)
-# shap
-yt-dlp   # downloading the SSBD videos (module_07_video/prepare_ssbd.py)
-# chatbot module (module_10_ai_chatbot)
-python-dotenv
+h5py                    # facial expression model
+transformers            # VideoMAE movement model and age check
+openvino                # faster YOLO on a laptop CPU
+
+# --- Speech analysis (backend/audio) ---
+faster-whisper
+librosa
+imageio-ffmpeg          # includes ffmpeg, no separate install needed
+
+# --- Chatbot (module_10_ai_chatbot) ---
 groq>=1.0
 faiss-cpu
 sentence-transformers
+
+# Training packages are in requirements-training.txt

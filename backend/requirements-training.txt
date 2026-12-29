@@ -1,0 +1,10 @@
+# Only needed to retrain the models (module_05_questionnaire, module_07_video)
+-r requirements.txt
+
+matplotlib
+scipy
+xgboost
+pyreadstat              # reads the Q-CHAT .sav file
+torchvision             # R(2+1)D video features
+yt-dlp                  # downloads the SSBD videos
+# shap                  # only if you switch to Random Forest or XGBoost
