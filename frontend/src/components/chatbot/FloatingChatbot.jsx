@@ -8,6 +8,44 @@ const SUGGESTIONS = [
   "What does 'Monitor' mean?",
 ];
 
+// Shows **bold** and __bold__ as real bold text, and removes stray *, ` marks
+function formatInline(text) {
+  return text.split(/(\*\*.+?\*\*|__.+?__)/g).map((part, index) => {
+    const bold = part.match(/^(?:\*\*(.+)\*\*|__(.+)__)$/);
+    if (bold) return <strong key={index} className="font-semibold">{bold[1] || bold[2]}</strong>;
+    return part
+      .replace(/\*\*/g, "")
+      .replace(/(^|[^\w*])\*([^*\s](?:[^*]*[^*\s])?)\*(?![\w*])/g, "$1$2")
+      .replace(/`/g, "");
+  });
+}
+
+// The AI sometimes answers with simple markdown: show it as steps, bullets and paragraphs
+function BotText({ text }) {
+  const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
+  return (
+    <div className="space-y-1.5">
+      {lines.map((line, index) => {
+        const item = line.match(/^(\d+[.)]|[\u2022*-])\s+(.+)$/);
+        if (item) {
+          const marker = /^\d/.test(item[1]) ? item[1].replace(")", ".") : "\u2022";
+          return (
+            <div key={index} className="flex gap-2">
+              <span className="shrink-0 font-semibold text-brand">{marker}</span>
+              <span className="min-w-0">{formatInline(item[2])}</span>
+            </div>
+          );
+        }
+        const heading = line.match(/^#{1,6}\s+(.+)$/);
+        if (heading) {
+          return <p key={index} className="font-semibold">{formatInline(heading[1].replace(/\*\*/g, ""))}</p>;
+        }
+        return <p key={index}>{formatInline(line)}</p>;
+      })}
+    </div>
+  );
+}
+
 function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -104,7 +142,7 @@ function FloatingChatbot() {
                       : "rounded-bl-sm border-2 border-line bg-surface text-ink"
                   }`}
                 >
-                  {message.text}
+                  {message.sender === "bot" ? <BotText text={message.text} /> : message.text}
 
                   {message.sources?.length > 0 && (
                     <p className="mt-2 border-t-2 border-line pt-2 text-[11px] leading-4 text-muted">
